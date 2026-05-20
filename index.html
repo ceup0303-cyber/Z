@@ -1,0 +1,2855 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>Citruu C & Eggy Z</title>
+<style>
+:root{
+  --bg:#07091b;
+  --panel:#171b42;
+  --panel2:#20265a;
+  --line:#666bd0;
+  --soft:#a992ff;
+  --text:#f2efff;
+  --muted:#b8afd9;
+  --pink:#ff9bd5;
+  --gold:#ffd978;
+  --orange:#ff9b3d;
+  --orange2:#ffd06b;
+  --cyan:#8ee8ff;
+  --ink:#080914;
+  --page-bg:
+    radial-gradient(circle at 24% 8%, rgba(169,146,255,.30), transparent 24%),
+    radial-gradient(circle at 82% 18%, rgba(255,155,213,.14), transparent 20%),
+    radial-gradient(circle at 8% 78%, rgba(255,155,61,.10), transparent 20%),
+    linear-gradient(180deg,#07091b,#0d1230 52%,#07091b);
+  --stage-bg:
+    radial-gradient(circle at 24% 22%, rgba(255,155,213,.12), transparent 24%),
+    radial-gradient(circle at 80% 66%, rgba(169,146,255,.16), transparent 28%),
+    linear-gradient(180deg,#20265a,#171b42);
+  --card-bg:linear-gradient(180deg,#20265a,#15193d);
+  --modal-bg:linear-gradient(180deg,#242a63,#111637);
+  --settings-bg:linear-gradient(180deg,rgba(32,38,90,.98),rgba(17,22,55,.98));
+  --button-bg:linear-gradient(180deg,#3a2a70,#211945);
+  --sub-button-bg:linear-gradient(180deg,#242a63,#15193d);
+  --bubble-bg:#f3edff;
+  --bubble-text:#171637;
+  --bg-grid:rgba(255,255,255,.045);
+  --bg-text:rgba(142,232,255,.65);
+  --bg-soft:rgba(242,239,255,.60);
+  --bg-muted:rgba(255,255,255,.35);
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;min-height:100%;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:var(--text);}
+body{
+  background:var(--page-bg);
+  overflow-x:hidden;
+}
+body:before{
+  content:"";position:fixed;inset:0;pointer-events:none;opacity:.20;
+  background-image:
+    linear-gradient(var(--bg-grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--bg-grid) 1px, transparent 1px);
+  background-size:8px 8px;
+}
+.phone{width:min(440px,100%);margin:0 auto;padding:18px 16px 34px;position:relative}
+.topbar{display:flex;align-items:center;justify-content:space-between;height:46px;margin-bottom:4px}
+.icon-btn,.heart-btn{
+  border:2px solid rgba(169,146,255,.38);background:rgba(23,27,66,.78);color:var(--pink);
+  border-radius:14px;width:44px;height:44px;box-shadow:0 0 20px rgba(169,146,255,.18);display:grid;place-items:center;
+  font:inherit;cursor:pointer;
+}
+.icon-btn span{display:block;width:18px;height:2px;background:var(--soft);margin:3px auto}
+.heart-btn{font-size:24px}
+.moon{font-size:30px;color:var(--gold);filter:drop-shadow(0 0 10px rgba(255,217,120,.5))}
+h1{
+  margin:2px 0 8px;text-align:center;font-size:40px;line-height:1.0;
+  text-shadow:0 0 18px rgba(169,146,255,.8),4px 4px 0 #393a7a;
+}
+h1 span{
+  display:inline-block;
+  margin-top:4px;
+  font-size:34px;
+  letter-spacing:.02em;
+}
+.subtitle{text-align:center;margin:0 0 16px;color:var(--muted);font-size:12px;letter-spacing:.06em}
+
+.stage{
+  position:relative;min-height:430px;border:3px solid var(--line);border-radius:28px;padding:18px;
+  background:var(--stage-bg);
+  box-shadow:inset 0 0 0 2px rgba(255,255,255,.04),0 20px 50px rgba(0,0,0,.35);
+  overflow:hidden;
+}
+.speech{
+  position:absolute;left:18px;top:24px;text-align:left;background:var(--bubble-bg);color:var(--bubble-text);
+  border:4px solid #7774c9;border-radius:16px;padding:12px 14px;font-size:16px;line-height:1.25;
+  box-shadow:5px 5px 0 #37366d;z-index:6;
+  animation:speechFloat 2.4s steps(4,end) infinite;
+}
+.speech:after{content:"";position:absolute;right:20px;bottom:-15px;border:8px solid transparent;border-top-color:#7774c9}
+.stage:after{
+  content:"";position:absolute;left:22px;right:22px;bottom:58px;height:3px;
+  background:linear-gradient(90deg,transparent,rgba(169,146,255,.42),transparent);
+}
+
+/* background bits */
+.bg-bit{position:absolute;z-index:1;opacity:.72;pointer-events:none;filter:drop-shadow(0 0 8px rgba(169,146,255,.25))}
+.star{color:var(--gold);animation:twinkle 1s steps(2,end) infinite;text-shadow:0 0 10px rgba(255,217,120,.55)}
+.st1{left:34px;top:86px}.st2{right:98px;top:72px;animation-delay:.2s}.st3{left:70px;bottom:72px;color:var(--pink);animation-delay:.4s}
+.st4{right:58px;bottom:118px;color:var(--cyan);animation-delay:.25s}.st5{left:24px;bottom:142px;color:var(--soft);animation-delay:.5s}
+.alien{right:30px;bottom:70px;font-size:22px;animation:alien 2s steps(4,end) infinite}
+.planet{left:22px;top:232px;width:38px;height:24px;border:3px solid rgba(255,217,120,.65);border-radius:50%;transform:rotate(-16deg)}
+.planet:before{content:"";position:absolute;left:-10px;right:-10px;top:8px;height:7px;border:2px solid rgba(255,155,213,.7);border-left:0;border-right:0;border-radius:50%}
+.pixel-flower{right:20px;top:226px;width:8px;height:8px;background:var(--pink);box-shadow:8px 0 var(--pink),-8px 0 var(--pink),0 8px var(--pink),0 -8px var(--pink),0 0 var(--gold)}
+.tiny-house{left:26px;bottom:126px;width:30px;height:22px;border:2px solid rgba(169,146,255,.58);border-top:0;background:rgba(255,255,255,.04)}
+.tiny-house:before{content:"";position:absolute;left:-4px;top:-13px;border-left:19px solid transparent;border-right:19px solid transparent;border-bottom:14px solid rgba(169,146,255,.48)}
+.comet{right:84px;top:210px;width:7px;height:7px;background:var(--gold);border-radius:50%;box-shadow:-10px 5px rgba(255,217,120,.45),-20px 10px rgba(255,217,120,.24)}
+.dots{left:94px;top:286px;width:5px;height:5px;background:var(--bg-muted);box-shadow:14px 4px rgba(255,255,255,.25),28px 0 rgba(255,255,255,.35),42px 5px rgba(255,255,255,.2)}
+.rune{right:122px;bottom:86px;color:var(--bg-text);font-size:13px}
+.heart-bg{left:114px;top:84px;color:rgba(255,155,213,.6);font-size:15px;animation:heartFloatBg 2.4s steps(5,end) infinite}
+
+.character{position:absolute;cursor:pointer;user-select:none;touch-action:manipulation}
+
+/* Eggy Z */
+.eggy-wrap{
+  left:44.5%;
+  top:128px;
+  width:190px;
+  height:205px;
+  margin-left:-95px;
+  animation:eggyIdle 1.35s steps(4,end) infinite;
+  z-index:3;
+}
+.egg{
+  position:absolute;left:38px;top:4px;width:112px;height:146px;border-radius:54% 54% 48% 48%;
+  background:linear-gradient(135deg,#393d52,#10111d 58%,#05060d);
+  border:5px solid #080914;box-shadow:inset -10px -14px 0 rgba(0,0,0,.28),0 0 0 3px #3d3f74;
+}
+.egg .shine{position:absolute;left:19px;top:16px;width:27px;height:39px;border-radius:50%;background:rgba(255,255,255,.33);transform:rotate(25deg)}
+.eye{
+  position:absolute;top:63px;width:16px;height:4px;background:var(--cyan);border-radius:10px;
+  box-shadow:0 0 9px rgba(142,232,255,.8);
+}
+.eye.left{left:29px}.eye.right{right:29px}
+.eye:after{display:none}
+.mouth{
+  position:absolute;left:47px;top:84px;width:20px;height:4px;background:var(--cyan);border:0;border-radius:10px;
+  box-shadow:0 0 9px rgba(142,232,255,.75);
+}
+.blush{display:none !important}
+.eggy-face{
+  position:absolute;left:50%;top:52px;transform:translateX(-50%);
+  font-size:24px;font-weight:900;color:var(--cyan);
+  text-shadow:0 0 12px rgba(142,232,255,.75);
+  white-space:nowrap;display:block;
+  letter-spacing:.02em;
+}
+.arm,.foot{display:none !important}
+.arm{width:23px;height:19px;top:84px}.leftarm{left:-15px}.rightarm{right:-15px}
+.foot{width:26px;height:15px;bottom:-4px}.leftfoot{left:22px;transform:rotate(-18deg)}.rightfoot{right:22px;transform:rotate(18deg)}
+.shadow{position:absolute;left:52px;bottom:24px;width:90px;height:16px;background:rgba(0,0,0,.45);border-radius:50%;animation:shadow 1.2s steps(4,end) infinite}
+
+/* Citruu C: v10 reference shape, enlarged to 1.25x */
+.citruu-wrap{
+  right:68px;
+  top:126px;
+  width:64px;
+  height:72px;
+  animation:citruuFloat 1.65s steps(4,end) infinite;
+  z-index:4;
+}
+.orange-note{
+  position:absolute;right:-2px;top:-2px;color:var(--gold);font-size:18px;
+  text-shadow:0 0 10px rgba(255,217,120,.55);animation:twinkle .9s steps(2,end) infinite;
+}
+.orange{
+  position:absolute;left:10px;top:14px;width:44px;height:44px;border-radius:48% 52% 48% 54%;
+  background:linear-gradient(135deg,var(--orange2),var(--orange));border:4px solid #6b3813;
+  box-shadow:inset -6px -6px 0 rgba(120,55,0,.16),0 0 16px rgba(255,155,61,.24);
+}
+.orange:before{content:"";position:absolute;left:16px;top:-12px;width:13px;height:10px;border-radius:70% 20% 70% 20%;background:#5ac47a;border:3px solid #24582f;transform:rotate(-18deg)}
+.orange .eye{
+  position:absolute;top:16px;width:7px;height:7px;background:#2b1709;border-radius:0;box-shadow:none;
+}
+.orange .eye.left{left:11px}.orange .eye.right{right:11px}
+.orange .eye:after{display:none}
+.orange-mouth{
+  position:absolute;left:15px;top:27px;width:15px;height:8px;background:transparent;border:3px solid #2b1709;
+  border-top:0;border-radius:0 0 14px 14px;
+}
+.citruu-face{
+  position:absolute;left:50%;top:17px;transform:translateX(-50%);
+  font-size:11px;font-weight:900;color:#2b1709;text-shadow:none;
+  display:block;white-space:pre;line-height:1;
+}
+.citruu-bubble{
+  position:absolute;
+  left:33px;
+  top:-74px;
+  min-width:72px;
+  max-width:136px;
+  padding:6px 8px;
+  border:3px solid #7774c9;
+  border-radius:12px;
+  background:var(--bubble-bg);
+  color:var(--bubble-text);
+  font-size:10px;
+  font-weight:900;
+  line-height:1.15;
+  text-align:center;
+  box-shadow:4px 4px 0 #37366d;
+  white-space:pre-wrap;
+  z-index:7;
+}
+.citruu-bubble:after{
+  content:"";
+  position:absolute;
+  left:10px;
+  bottom:-10px;
+  border:6px solid transparent;
+  border-top-color:#7774c9;
+}
+.citruu-name{display:none}
+.citruu-name{position:absolute;left:5px;top:59px;color:var(--orange2);font-size:8px;text-shadow:2px 2px 0 #3b1e0a;white-space:nowrap}
+
+.fx{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none;z-index:8}
+.bang{position:absolute;font-size:32px;color:var(--gold);text-shadow:3px 3px 0 #5b2752;animation:pop .72s steps(5,end) both}
+.heart{position:absolute;font-size:20px;color:var(--pink);text-shadow:0 0 10px rgba(255,155,213,.7);animation:heartFloat 1.1s steps(6,end) both}
+.impact{position:absolute;font-size:30px;animation:impactPop .9s steps(5,end) both;filter:drop-shadow(0 0 12px rgba(255,170,90,.65))}
+
+/* expression states */
+.eggy-wrap .eye,.eggy-wrap .mouth{opacity:0}
+.eggy-wrap .eggy-face{display:block}
+
+.citruu-wrap .orange .eye,
+.citruu-wrap .orange-mouth{opacity:0}
+.citruu-wrap .citruu-face{display:block}
+
+.citruu-wrap.blushy .orange{box-shadow:inset -6px -6px 0 rgba(120,55,0,.16),0 0 26px rgba(255,155,61,.42)}
+.citruu-wrap.blushy .orange:after{
+  content:"";position:absolute;left:6px;right:6px;top:22px;height:6px;
+  background:linear-gradient(90deg,var(--pink),transparent,var(--pink));opacity:.75;border-radius:20px
+}
+
+.eggy-wrap.jump,.citruu-wrap.jump{animation:touchJump .55s steps(5,end) both}
+.eggy-wrap.kiss{animation:kissMove .95s steps(8,end) both}
+.citruu-wrap.crash{animation:orangeCrash .75s steps(6,end) both}
+.eggy-wrap.fall{animation:eggyStumble .92s steps(6,end) both}
+
+.nav{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:15px}
+.nav-card{
+  border:2px solid rgba(169,146,255,.42);border-radius:18px;background:var(--card-bg);
+  color:var(--text);padding:14px;min-height:104px;text-align:left;box-shadow:0 10px 26px rgba(0,0,0,.25);
+  font:inherit;cursor:pointer;position:relative;overflow:hidden;
+}
+.nav-card:before{content:"";position:absolute;right:-22px;top:-22px;width:60px;height:60px;border-radius:50%;background:rgba(255,255,255,.045)}
+.nav-card b{display:block;font-size:17px;margin-bottom:6px}
+.nav-card small{display:block;color:var(--muted);font-size:11px;line-height:1.25}
+.nav-card .icon{font-size:26px;display:block;margin-bottom:5px}
+.nav-card:active{transform:translateY(2px)}
+.today{margin-top:16px;border:2px solid rgba(169,146,255,.42);border-radius:22px;background:var(--card-bg);padding:14px;display:grid;grid-template-columns:1fr auto;gap:12px;align-items:center}
+.today h2{margin:0 0 6px;font-size:18px}.today p{margin:0;color:var(--muted);font-size:12px;line-height:1.4}
+.today .heartmark{font-size:38px;color:var(--pink);animation:pulse 1.7s steps(4,end) infinite;filter:drop-shadow(0 0 12px rgba(255,155,213,.8))}
+footer{text-align:center;color:#8f86bf;font-size:12px;margin:18px 0 0}footer span{color:var(--pink)}
+
+.modal{position:fixed;inset:0;background:rgba(2,3,12,.72);display:none;align-items:center;justify-content:center;padding:18px;z-index:40}
+.modal.show{display:flex}
+.popbox{width:min(390px,100%);border:3px solid var(--line);border-radius:24px;background:var(--modal-bg);padding:18px;box-shadow:0 22px 60px rgba(0,0,0,.5), inset 0 0 0 2px rgba(255,255,255,.04)}
+.popbox h2{margin:0 0 9px;font-size:22px;text-shadow:3px 3px 0 #393a7a}
+.popbox p{margin:0;color:var(--muted);font-size:13px;line-height:1.6;white-space:pre-wrap}
+.ok{margin-top:16px;width:100%;border:2px solid rgba(255,155,213,.55);background:var(--button-bg);color:var(--text);font:inherit;font-weight:800;border-radius:16px;padding:12px;cursor:pointer}
+.ok:active{transform:translateY(2px)}
+
+@keyframes eggyIdle{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+@keyframes citruuFloat{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-10px) rotate(3deg)}}
+@keyframes shadow{0%,100%{transform:scaleX(1);opacity:.45}50%{transform:scaleX(.72);opacity:.25}}
+@keyframes twinkle{50%{opacity:.3;transform:scale(.7)}}
+@keyframes alien{50%{transform:translateY(-8px) rotate(8deg)}}
+@keyframes heartFloatBg{50%{transform:translateY(-10px);opacity:.32}}
+@keyframes pulse{50%{transform:scale(1.12)}}
+@keyframes pop{0%{opacity:0;transform:translateY(10px) scale(.5)}30%{opacity:1;transform:translateY(-6px) scale(1.1)}100%{opacity:0;transform:translateY(-28px) scale(.9)}}
+@keyframes heartFloat{0%{opacity:0;transform:translateY(8px) scale(.5)}25%{opacity:1}100%{opacity:0;transform:translateY(-48px) scale(1.2)}}
+@keyframes touchJump{0%{transform:translateY(0)}35%{transform:translateY(-28px)}65%{transform:translateY(5px)}100%{transform:translateY(0)}}
+@keyframes kissMove{0%{transform:translate(0,0)}45%{transform:translate(82px,-38px)}70%{transform:translate(82px,-38px)}100%{transform:translate(0,0)}}
+@keyframes orangeCrash{0%{transform:translate(0,0) rotate(0)}35%{transform:translate(-76px,54px) rotate(-10deg)}52%{transform:translate(-76px,54px) rotate(-16deg)}100%{transform:translate(0,0) rotate(0)}}
+@keyframes eggyStumble{0%{transform:translate(0,0) rotate(0)}40%{transform:translate(-26px,8px) rotate(-12deg)}72%{transform:translate(10px,-2px) rotate(6deg)}100%{transform:translate(0,0) rotate(0)}}
+@keyframes impactPop{0%{opacity:0;transform:scale(.4)}30%{opacity:1;transform:scale(1.15)}100%{opacity:0;transform:translateY(-24px) scale(.9)}}
+
+
+.password-input{
+  margin-top:12px;
+  width:100%;
+  border:2px solid rgba(169,146,255,.55);
+  background:rgba(7,9,27,.45);
+  color:var(--text);
+  border-radius:14px;
+  padding:12px;
+  font:inherit;
+  outline:none;
+}
+.password-input:focus{
+  border-color:var(--pink);
+  box-shadow:0 0 0 3px rgba(255,155,213,.16);
+}
+.access-message{
+  min-height:20px;
+  margin-top:10px !important;
+  color:var(--pink) !important;
+  font-weight:900;
+}
+.secondary-ok{
+  margin-top:8px;
+  background:var(--sub-button-bg);
+  border-color:rgba(169,146,255,.45);
+}
+
+
+.tiny-chip{
+  color:var(--bg-soft);
+  font-size:9px;
+  letter-spacing:.02em;
+  border:1px solid rgba(169,146,255,.25);
+  border-radius:6px;
+  padding:3px 5px;
+  background:rgba(7,9,27,.24);
+}
+.chip-a{left:24px;top:118px}
+.chip-b{right:26px;top:188px;color:rgba(142,232,255,.62)}
+.chip-c{left:22px;top:300px;color:rgba(255,155,213,.62)}
+.tiny-saturn{
+  width:32px;
+  height:19px;
+  border:3px solid rgba(169,146,255,.45);
+  border-radius:50%;
+  transform:rotate(18deg);
+}
+.tiny-saturn:after{
+  content:"";
+  position:absolute;
+  left:-8px;
+  right:-8px;
+  top:7px;
+  height:4px;
+  border:2px solid rgba(255,217,120,.45);
+  border-left:0;
+  border-right:0;
+  border-radius:50%;
+}
+.saturn-a{right:20px;top:252px}
+.saturn-b{left:26px;top:204px;transform:rotate(-18deg) scale(.82);opacity:.48}
+.tiny-orbit{
+  width:30px;
+  height:30px;
+  border:2px dashed rgba(255,255,255,.20);
+  border-radius:50%;
+  animation:spinOrbit 7s linear infinite;
+}
+.tiny-orbit:after{
+  content:"";
+  position:absolute;
+  right:-3px;
+  top:10px;
+  width:6px;
+  height:6px;
+  background:var(--gold);
+  border-radius:50%;
+}
+.orbit-a{left:112px;top:100px}
+.orbit-b{right:76px;top:300px;transform:scale(.78);opacity:.55}
+.pixel-spark{font-size:13px;color:rgba(255,255,255,.58)}
+.spark-a{left:154px;top:76px}
+.spark-b{right:26px;top:142px;color:rgba(255,155,213,.58)}
+.spark-c{left:34px;top:168px;color:rgba(169,146,255,.62)}
+.spark-d{right:112px;top:104px;color:rgba(255,217,120,.54)}
+.tiny-dot{
+  width:6px;
+  height:6px;
+  background:rgba(142,232,255,.45);
+  border-radius:50%;
+  box-shadow:0 0 10px rgba(142,232,255,.35);
+}
+.dot-a{left:92px;top:132px}
+.dot-b{right:54px;top:92px;background:rgba(255,155,213,.45)}
+.dot-c{left:42px;top:266px;background:rgba(255,217,120,.42)}
+.marquee-box{
+  position:absolute;
+  left:24px;
+  right:24px;
+  bottom:14px;
+  height:36px;
+  overflow:hidden;
+  border:2px solid rgba(169,146,255,.32);
+  border-radius:12px;
+  background:rgba(7,9,27,.26);
+  z-index:2;
+  pointer-events:none;
+}
+.marquee-track{
+  animation:scrollLines 7.2s steps(3,end) infinite;
+}
+.marquee-line{
+  height:36px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  color:rgba(242,239,255,.72);
+  font-size:10px;
+  font-weight:800;
+  white-space:nowrap;
+}
+@keyframes scrollLines{
+  0%,27%{transform:translateY(0)}
+  33%,60%{transform:translateY(-36px)}
+  66%,94%{transform:translateY(-72px)}
+  100%{transform:translateY(0)}
+}
+@keyframes spinOrbit{
+  from{transform:rotate(0deg)}
+  to{transform:rotate(360deg)}
+}
+
+@keyframes speechFloat{
+  0%,100%{transform:translateY(0)}
+  50%{transform:translateY(-4px)}
+}
+
+
+.settings-backdrop{
+  position:fixed;
+  inset:0;
+  background:rgba(2,3,12,.28);
+  z-index:48;
+  opacity:0;
+  pointer-events:none;
+  transition:opacity .25s ease;
+}
+.settings-backdrop.show{
+  opacity:1;
+  pointer-events:auto;
+}
+.settings-panel{
+  position:fixed;
+  left:0;
+  top:0;
+  width:60vw;
+  max-width:300px;
+  min-width:230px;
+  height:100vh;
+  z-index:49;
+  transform:translateX(-105%);
+  transition:transform .32s ease;
+  background:var(--settings-bg);
+  border-right:3px solid rgba(169,146,255,.55);
+  box-shadow:18px 0 45px rgba(0,0,0,.42);
+  padding:18px 14px;
+  overflow-y:auto;
+}
+.settings-panel.show{
+  transform:translateX(0);
+}
+.settings-head{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:8px;
+  margin-bottom:14px;
+}
+.settings-head h2{
+  margin:0;
+  font-size:18px;
+  text-shadow:3px 3px 0 #393a7a;
+}
+.settings-close{
+  width:34px;
+  height:34px;
+  border-radius:12px;
+  border:2px solid rgba(255,155,213,.55);
+  background:var(--button-bg);
+  color:var(--text);
+  font:inherit;
+  font-size:20px;
+  font-weight:900;
+  cursor:pointer;
+}
+.settings-section{
+  border:2px solid rgba(169,146,255,.32);
+  background:rgba(7,9,27,.24);
+  border-radius:16px;
+  padding:12px;
+  margin-bottom:12px;
+}
+.settings-section label{
+  display:block;
+  color:var(--muted);
+  font-size:12px;
+  font-weight:900;
+  margin-bottom:10px;
+}
+.lang-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:8px;
+}
+.setting-pill,.setting-wide{
+  border:2px solid rgba(169,146,255,.42);
+  background:var(--sub-button-bg);
+  color:var(--text);
+  border-radius:12px;
+  padding:9px 8px;
+  font:inherit;
+  font-size:12px;
+  font-weight:900;
+  cursor:pointer;
+}
+.setting-pill.active-lang,.setting-wide.active-toggle{
+  border-color:var(--pink);
+  box-shadow:0 0 0 3px rgba(255,155,213,.16);
+}
+.theme-dot{
+  height:34px;
+  border-radius:12px;
+  border:3px solid rgba(255,255,255,.18);
+  cursor:pointer;
+}
+
+
+body.light-mode{
+  --text:#20172f;
+  --muted:#4f4263;
+  --bg-grid:rgba(0,0,0,.045);
+  --page-bg:
+    radial-gradient(circle at 24% 8%, rgba(169,146,255,.22), transparent 24%),
+    radial-gradient(circle at 82% 18%, rgba(255,155,213,.18), transparent 20%),
+    linear-gradient(180deg,#f7f0ff,#e7dcff 52%,#fff7fd);
+  --stage-bg:
+    radial-gradient(circle at 24% 22%, rgba(255,155,213,.18), transparent 24%),
+    radial-gradient(circle at 80% 66%, rgba(169,146,255,.20), transparent 28%),
+    linear-gradient(180deg,#eadfff,#d7c7ff);
+  --card-bg:linear-gradient(180deg,#f2eaff,#dfd0ff);
+  --modal-bg:linear-gradient(180deg,#f2eaff,#dfd0ff);
+  --settings-bg:linear-gradient(180deg,rgba(242,234,255,.98),rgba(223,208,255,.98));
+  --button-bg:linear-gradient(180deg,#d7c2ff,#c1a7ff);
+  --sub-button-bg:linear-gradient(180deg,#f2eaff,#dfd0ff);
+  --bubble-bg:#ffffff;
+  --bubble-text:#25143d;
+  --bg-text:rgba(54,31,105,.72);
+  --bg-soft:rgba(58,38,105,.68);
+  --bg-muted:rgba(45,30,80,.45);
+  --line:#8c6cff;
+  --soft:#6d4dca;
+  --pink:#e84fa9;
+  --gold:#946500;
+}
+body.light-mode .bg-bit{
+  filter:drop-shadow(0 0 3px rgba(70,45,125,.16));
+}
+body.light-mode .star,
+body.light-mode .pixel-spark{
+  color:rgba(78,46,140,.68);
+  text-shadow:0 0 4px rgba(78,46,140,.12);
+}
+body.light-mode .mini-code,
+body.light-mode .tiny-chip,
+body.light-mode .rune,
+body.light-mode .marquee-line{
+  color:rgba(48,32,86,.78);
+}
+body.light-mode .planet,
+body.light-mode .tiny-saturn,
+body.light-mode .tiny-orbit{
+  border-color:rgba(58,38,105,.55);
+}
+body.light-mode .planet:before,
+body.light-mode .tiny-saturn:after{
+  border-color:rgba(90,60,145,.42);
+}
+body.light-mode .tiny-terminal,
+body.light-mode .tiny-chip,
+body.light-mode .marquee-box{
+  background:rgba(255,255,255,.32);
+  border-color:rgba(70,45,125,.28);
+}
+body.light-mode .egg{
+  background:linear-gradient(135deg,#ffffff,#f1f1ff 58%,#dcdcf2);
+  border-color:#7e79b8;
+  box-shadow:inset -10px -14px 0 rgba(95,90,140,.14),0 0 0 3px rgba(130,118,200,.45);
+}
+body.light-mode .eye,
+body.light-mode .mouth{
+  color:#a89bdd;
+  background:#a89bdd;
+  text-shadow:0 0 5px rgba(168,155,221,.20);
+}
+body.light-mode .eggy-face{
+  color:#a89bdd;
+  background:transparent !important;
+  text-shadow:0 0 5px rgba(168,155,221,.22);
+  display:block;
+}
+body.no-stars .star,
+body.no-stars .pixel-spark,
+body.no-stars .tiny-dot{
+  display:none;
+}
+
+
+
+body.light-mode .orange{
+  background:linear-gradient(135deg,#ffdca1,#f0a24d);
+  border-color:#c27a2a;
+  box-shadow:inset -6px -6px 0 rgba(184,105,28,.10),0 0 12px rgba(210,126,40,.15);
+}
+body.light-mode .orange:before{
+  background:#b9ebb5;
+  border-color:#70b56a;
+}
+body.light-mode .orange .eye,
+body.light-mode .orange-mouth{
+  border-color:#3b245f;
+  background:#3b245f;
+}
+body.light-mode .citruu-face{
+  color:#3b245f;
+  background:transparent !important;
+  text-shadow:none;
+  display:block;
+}
+body.light-mode .citruu-wrap.show-face .citruu-face{
+  background:transparent !important;
+  display:block;
+}
+body.light-mode .orange-note{
+  color:#c27a2a;
+  text-shadow:0 0 4px rgba(194,122,42,.12);
+}
+
+
+.heart-btn{
+  position:relative;
+  overflow:visible;
+}
+.heart-btn.heart-pop{
+  animation:heartButtonPop .42s steps(4,end) both;
+}
+.heart-btn.heart-pop:after{
+  content:"";
+  position:absolute;
+  inset:-8px;
+  border:3px solid var(--pink);
+  border-radius:18px;
+  opacity:0;
+  animation:heartRing .55s ease-out both;
+  pointer-events:none;
+}
+.heart-btn.heart-pop:before{
+  content:"♥";
+  position:absolute;
+  right:-8px;
+  top:-12px;
+  color:var(--pink);
+  font-size:14px;
+  filter:drop-shadow(0 0 8px rgba(255,155,213,.65));
+  animation:heartMiniFloat .6s ease-out both;
+  pointer-events:none;
+}
+@keyframes heartButtonPop{
+  0%{transform:scale(1)}
+  40%{transform:scale(.88)}
+  75%{transform:scale(1.12)}
+  100%{transform:scale(1)}
+}
+@keyframes heartRing{
+  0%{opacity:.9;transform:scale(.78)}
+  100%{opacity:0;transform:scale(1.35)}
+}
+@keyframes heartMiniFloat{
+  0%{opacity:0;transform:translateY(6px) scale(.7)}
+  35%{opacity:1}
+  100%{opacity:0;transform:translateY(-14px) scale(1.15)}
+}
+
+
+.float-to-top{
+  position:fixed !important;
+  z-index:80;
+  animation:floatToScreenTop 2.4s ease-out both !important;
+  pointer-events:none;
+}
+@keyframes floatToScreenTop{
+  0%{opacity:0;transform:translateY(12px) scale(.75)}
+  18%{opacity:1}
+  100%{opacity:0;top:10px;transform:translateY(0) scale(1.18)}
+}
+
+
+.citruu-face{
+  color:#3b245f !important;
+}
+body.light-mode .citruu-face{
+  color:#3b245f !important;
+}
+
+
+body.light-mode h1,
+body.light-mode h1 span,
+body.light-mode .settings-head h2,
+body.light-mode .popbox h2{
+  text-shadow:2px 2px 0 rgba(255,255,255,.55), 0 0 10px rgba(140,108,255,.16);
+}
+
+
+.guide-popbox{
+  position:relative;
+}
+.guide-dots{
+  display:flex;
+  justify-content:center;
+  gap:7px;
+  margin-bottom:12px;
+}
+.guide-dots span{
+  width:8px;
+  height:8px;
+  border-radius:50%;
+  background:rgba(169,146,255,.38);
+  box-shadow:0 0 8px rgba(169,146,255,.18);
+}
+.guide-dots span.active-dot{
+  background:var(--pink);
+  box-shadow:0 0 10px rgba(255,155,213,.65);
+}
+.guide-actions{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:10px;
+  margin-top:12px;
+}
+.guide-actions .ok{
+  margin-top:0;
+}
+body.light-mode .guide-dots span{
+  background:rgba(65,45,120,.28);
+}
+body.light-mode .guide-dots span.active-dot{
+  background:#e84fa9;
+}
+
+
+.ok:disabled{
+  opacity:.45;
+  cursor:not-allowed;
+  transform:none !important;
+}
+
+
+body.light-mode .heart-btn{
+  color:#ff9bd5;
+  border-color:rgba(255,155,213,.55);
+}
+body.light-mode .heart-btn.heart-pop:after{
+  border-color:#ff9bd5;
+}
+body.light-mode .heart-btn.heart-pop:before{
+  color:#ff9bd5;
+  filter:drop-shadow(0 0 8px rgba(255,155,213,.65));
+}
+body.light-mode .heart{
+  color:#ff9bd5;
+  text-shadow:0 0 10px rgba(255,155,213,.70);
+}
+body.light-mode .guide-dots span.active-dot{
+  background:#ff9bd5;
+  box-shadow:0 0 10px rgba(255,155,213,.65);
+}
+
+
+/* 50-click challenge sequence */
+.eggy-wrap.final-prep{
+  z-index:120 !important;
+  animation:finalPrepJump .55s steps(5,end) both !important;
+  pointer-events:none;
+}
+.final-warning{
+  position:absolute;
+  left:calc(44.5% - 112px);
+  top:108px;
+  z-index:130;
+  font-size:30px;
+  filter:drop-shadow(0 0 10px rgba(255,217,120,.65));
+  opacity:0;
+  pointer-events:none;
+}
+.final-warning.flash{
+  animation:warningFlash .95s steps(6,end) both;
+}
+.eggy-wrap.final-face .eye,
+.eggy-wrap.final-face .mouth{
+  opacity:0 !important;
+}
+.eggy-wrap.final-face .eggy-face{
+  display:block !important;
+  color:var(--cyan);
+  background:transparent !important;
+  text-shadow:0 0 14px rgba(142,232,255,.65);
+  font-size:30px;
+  top:54px;
+}
+.eggy-wrap.final-zoom{
+  pointer-events:none;
+}
+.eggy-wrap.final-zoom .eye,
+.eggy-wrap.final-zoom .mouth{
+  opacity:0 !important;
+}
+.eggy-wrap.final-zoom .eggy-face{
+  display:block !important;
+  color:var(--cyan);
+  background:transparent !important;
+  text-shadow:0 0 14px rgba(142,232,255,.65);
+  font-size:30px;
+  top:54px;
+}
+body.light-mode .eggy-wrap.final-face .eggy-face,
+body.light-mode .eggy-wrap.final-zoom .eggy-face{
+  color:var(--cyan);
+  text-shadow:0 0 10px rgba(142,232,255,.45);
+}
+.final-dim{
+  position:fixed;
+  inset:0;
+  z-index:110;
+  background:rgba(2,3,12,.72);
+  opacity:0;
+  pointer-events:none;
+  transition:opacity .45s ease;
+}
+.final-dim.show{
+  opacity:1;
+  pointer-events:auto;
+}
+.final-lock-screen{
+  position:fixed;
+  inset:0;
+  z-index:160;
+  display:none;
+  place-items:center;
+  background:transparent;
+  color:var(--text);
+  text-align:center;
+  padding:24px;
+  pointer-events:auto;
+}
+.final-lock-screen.show{
+  display:grid;
+}
+.final-lock-screen h1{
+  margin:0;
+  font-size:34px;
+  line-height:1.1;
+  color:#f2efff;
+  text-shadow:0 0 18px rgba(255,155,213,.5),4px 4px 0 rgba(57,58,122,.7);
+}
+.attempt-toast{
+  position:fixed;
+  left:50%;
+  bottom:84px;
+  transform:translateX(-50%) translateY(16px);
+  z-index:180;
+  background:var(--bubble-bg);
+  color:var(--bubble-text);
+  border:3px solid var(--line);
+  border-radius:16px;
+  padding:10px 14px;
+  font-size:12px;
+  font-weight:900;
+  box-shadow:5px 5px 0 #37366d;
+  opacity:0;
+  pointer-events:none;
+  transition:opacity .25s ease, transform .25s ease;
+}
+.attempt-toast.show{
+  opacity:1;
+  transform:translateX(-50%) translateY(0);
+}
+.final-password-note{
+  margin-top:10px !important;
+  color:var(--muted) !important;
+  font-size:12px !important;
+}
+@keyframes finalPrepJump{
+  0%{transform:translateY(0)}
+  35%{transform:translateY(-24px)}
+  70%{transform:translateY(6px)}
+  100%{transform:translateY(0)}
+}
+@keyframes warningFlash{
+  0%,10%{opacity:0;transform:scale(.7)}
+  14%,25%{opacity:1;transform:scale(1.15)}
+  29%,42%{opacity:0;transform:scale(.8)}
+  46%,58%{opacity:1;transform:scale(1.15)}
+  62%,75%{opacity:0;transform:scale(.8)}
+  79%,91%{opacity:1;transform:scale(1.15)}
+  100%{opacity:0;transform:scale(.8)}
+}
+@keyframes eggyFinalZoom{
+  0%{transform:translate3d(-50%,-50%,0) scale(1)}
+  32%{transform:translate3d(-50%,-43%,0) scale(2.8)}
+  65%{transform:translate3d(-50%,-30%,0) scale(6.3)}
+  100%{transform:translate3d(-50%,-16%,0) scale(13)}
+}
+
+
+#finalPasswordModal{
+  z-index:150;
+}
+#finalPasswordModal .popbox{
+  position:relative;
+  z-index:151;
+}
+
+
+.final-zoom-stage{
+  position:fixed;
+  left:calc(50% + 5px);
+  top:50%;
+  width:190px;
+  height:205px;
+  z-index:120;
+  transform:translate3d(-50%,-50%,0) scale(1);
+  transform-origin:50% 50%;
+  pointer-events:none;
+  display:none;
+  will-change:transform;
+  backface-visibility:hidden;
+}
+.final-zoom-stage.show{
+  display:block;
+}
+.final-zoom-stage.zooming{
+  animation:stageFinalZoom 2.8s cubic-bezier(.18,.82,.22,1) forwards;
+}
+.final-zoom-stage .eggy-wrap{
+  position:absolute !important;
+  left:0 !important;
+  top:0 !important;
+  margin-left:0 !important;
+  width:190px !important;
+  height:205px !important;
+  transform:none !important;
+  animation:none !important;
+  z-index:1 !important;
+  will-change:auto !important;
+}
+.final-zoom-stage .egg{
+  left:38px !important;
+}
+.final-zoom-stage .shadow{
+  left:52px !important;
+}
+.final-zoom-stage .eggy-wrap .eye,
+.final-zoom-stage .eggy-wrap .mouth{
+  opacity:0 !important;
+}
+.final-zoom-stage .eggy-wrap .eggy-face{
+  display:block !important;
+  color:var(--cyan);
+  background:transparent !important;
+  text-shadow:0 0 14px rgba(142,232,255,.65);
+  font-size:30px;
+  top:54px;
+}
+body.light-mode .final-zoom-stage .eggy-wrap .eggy-face{
+  color:var(--cyan);
+  text-shadow:0 0 10px rgba(142,232,255,.45);
+}
+.eggy-wrap.final-hidden{
+  visibility:hidden !important;
+}
+@keyframes stageFinalZoom{
+  0%{transform:translate3d(-50%,-50%,0) scale(1)}
+  22%{transform:translate3d(-50%,-50%,0) scale(2.4)}
+  52%{transform:translate3d(-50%,-42%,0) scale(5.8)}
+  100%{transform:translate3d(-50%,-34%,0) scale(13)}
+}
+
+
+.touch-fx{
+  position:fixed;
+  left:0;
+  top:0;
+  z-index:90;
+  pointer-events:none;
+  font-weight:900;
+  color:var(--pink);
+  text-shadow:0 0 10px rgba(255,155,213,.65);
+  animation:touchSparkFloat .8s ease-out both;
+}
+.touch-fx.star-fx{
+  color:var(--gold);
+  text-shadow:0 0 10px rgba(255,217,120,.60);
+}
+.touch-ring{
+  position:fixed;
+  z-index:89;
+  pointer-events:none;
+  width:32px;
+  height:32px;
+  border:3px solid var(--soft);
+  border-radius:50%;
+  transform:translate(-50%,-50%) scale(.5);
+  opacity:.85;
+  animation:touchRing .72s ease-out both;
+}
+body.light-mode .touch-fx{
+  color:#ff9bd5;
+  text-shadow:0 0 7px rgba(255,155,213,.42);
+}
+body.light-mode .touch-fx.star-fx{
+  color:#8c6cff;
+  text-shadow:0 0 6px rgba(140,108,255,.25);
+}
+body.light-mode .touch-ring{
+  border-color:#8c6cff;
+}
+@keyframes touchSparkFloat{
+  0%{opacity:0;transform:translate(-50%,-50%) scale(.65)}
+  20%{opacity:1}
+  100%{opacity:0;transform:translate(-50%,-92%) scale(1.12)}
+}
+@keyframes touchRing{
+  0%{opacity:.85;transform:translate(-50%,-50%) scale(.45)}
+  100%{opacity:0;transform:translate(-50%,-50%) scale(1.7)}
+}
+
+
+/* tighter Eggy Z hitbox: only the egg body is clickable */
+.eggy-wrap{
+  pointer-events:none;
+}
+.eggy-wrap .egg{
+  pointer-events:auto;
+  cursor:pointer;
+}
+.eggy-wrap.final-prep,
+.eggy-wrap.final-face,
+.eggy-wrap.final-zoom,
+.final-zoom-stage .eggy-wrap{
+  pointer-events:none !important;
+}
+
+
+.citruu-exit-actions{
+  display:grid;
+  grid-template-columns:1fr;
+  gap:10px;
+  margin-top:16px;
+}
+.citruu-exit-actions .ok{
+  margin-top:0;
+}
+
+
+.citruu-dialog-head{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  margin-bottom:10px;
+}
+.citruu-dialog-head h2{
+  margin:0;
+}
+.citruu-dialog-avatar{
+  width:42px;
+  height:42px;
+  border:3px solid var(--line);
+  border-radius:14px;
+  background:rgba(255,255,255,.08);
+  display:grid;
+  place-items:center;
+  box-shadow:4px 4px 0 #37366d;
+  flex:0 0 auto;
+}
+.mini-orange{
+  position:relative;
+  width:26px;
+  height:26px;
+  border-radius:48% 52% 48% 54%;
+  background:linear-gradient(135deg,var(--orange2),var(--orange));
+  border:3px solid #6b3813;
+}
+.mini-leaf{
+  position:absolute;
+  left:9px;
+  top:-9px;
+  width:9px;
+  height:7px;
+  border-radius:70% 20% 70% 20%;
+  background:#5ac47a;
+  border:2px solid #24582f;
+  transform:rotate(-18deg);
+}
+.mini-eye{
+  position:absolute;
+  top:9px;
+  width:4px;
+  height:4px;
+  background:#3b245f;
+}
+.mini-eye.left{left:5px}
+.mini-eye.right{right:5px}
+.mini-mouth{
+  position:absolute;
+  left:8px;
+  top:15px;
+  width:10px;
+  height:6px;
+  border:2px solid #3b245f;
+  border-top:0;
+  border-radius:0 0 10px 10px;
+}
+body.light-mode .citruu-dialog-avatar{
+  background:rgba(255,255,255,.32);
+  box-shadow:4px 4px 0 rgba(165,115,30,.22);
+}
+body.light-mode .mini-orange{
+  background:linear-gradient(135deg,#ffdca1,#f0a24d);
+  border-color:#c27a2a;
+}
+body.light-mode .mini-leaf{
+  background:#b9ebb5;
+  border-color:#70b56a;
+}
+
+
+.final-zoom-stage:not(.show){
+  display:none !important;
+  visibility:hidden !important;
+}
+.final-zoom-stage.show{
+  visibility:visible !important;
+}
+
+
+.final-zoom-stage.exit-right{
+  display:block !important;
+  visibility:visible !important;
+  animation:finalEggyExitRight .72s ease-in forwards !important;
+}
+@keyframes finalEggyExitRight{
+  0%{
+    opacity:1;
+    transform:translate3d(-50%,-34%,0) scale(13);
+  }
+  100%{
+    opacity:0;
+    transform:translate3d(160vw,-34%,0) scale(13);
+  }
+}
+
+
+.final-zoom-stage:not(.show):not(.exit-right){
+  display:none !important;
+  visibility:hidden !important;
+}
+.final-zoom-stage.show,
+.final-zoom-stage.exit-right{
+  visibility:visible !important;
+}
+
+
+.final-zoom-stage:not(.show):not(.exit-right){
+  display:none !important;
+  visibility:hidden !important;
+  pointer-events:none !important;
+}
+.final-zoom-stage:empty{
+  display:none !important;
+  visibility:hidden !important;
+  pointer-events:none !important;
+}
+.final-dim:not(.show),
+.final-lock-screen:not(.show),
+#finalPasswordModal:not(.show){
+  pointer-events:none !important;
+}
+
+
+#finalZoomStage[style*="display:none"],
+.final-zoom-stage[style*="display:none"]{
+  display:none !important;
+  visibility:hidden !important;
+  pointer-events:none !important;
+  opacity:0 !important;
+}
+
+
+.firework-layer{
+  position:fixed;
+  inset:0;
+  z-index:190;
+  pointer-events:none;
+  overflow:hidden;
+}
+.firework-dot{
+  position:absolute;
+  width:8px;
+  height:8px;
+  border-radius:50%;
+  background:var(--pink);
+  left:50%;
+  top:50%;
+  opacity:0;
+  box-shadow:0 0 12px currentColor;
+  animation:fireworkBurst 1.15s ease-out forwards;
+}
+.firework-dot.star{
+  background:var(--gold);
+}
+.firework-dot.cyan{
+  background:var(--cyan);
+}
+.firework-dot.soft{
+  background:var(--soft);
+}
+@keyframes fireworkBurst{
+  0%{opacity:0;transform:translate(0,0) scale(.5)}
+  12%{opacity:1}
+  100%{opacity:0;transform:translate(var(--dx),var(--dy)) scale(1.15)}
+}
+
+
+.smart-choice-actions{
+  display:grid;
+  grid-template-columns:1fr;
+  gap:10px;
+  margin-top:16px;
+}
+.smart-choice-actions .ok{
+  margin-top:0;
+}
+.orange-no-screen{
+  position:fixed;
+  inset:0;
+  z-index:220;
+  display:none;
+  place-items:center;
+  background:
+    radial-gradient(circle at 50% 30%, rgba(255,238,168,.35), transparent 26%),
+    linear-gradient(180deg,#ffb13d,#ff7a1f 62%,#d94f00);
+  color:#fff9e8;
+  text-align:center;
+  padding:24px;
+}
+.orange-no-screen.show{
+  display:grid;
+}
+.orange-no-screen h1{
+  margin:0;
+  font-size:44px;
+  line-height:1.05;
+  text-shadow:4px 4px 0 rgba(110,45,0,.55),0 0 22px rgba(255,255,255,.28);
+}
+
+
+.heart-btn.heart-locked{
+  opacity:.62;
+  filter:saturate(.55);
+}
+.heart-btn.heart-locked:after{
+  content:"×";
+  position:absolute;
+  right:-6px;
+  top:-8px;
+  width:18px;
+  height:18px;
+  border-radius:50%;
+  background:var(--pink);
+  color:#171637;
+  display:grid;
+  place-items:center;
+  font-size:13px;
+  font-weight:900;
+  box-shadow:0 0 10px rgba(255,155,213,.55);
+}
+
+@media(max-width:370px){
+  h1{font-size:34px}
+  .stage{min-height:418px}
+  .speech{font-size:14px;left:14px}
+  .eggy-wrap{transform:scale(.92);transform-origin:center top}
+  .citruu-wrap{right:20px;top:102px;transform:scale(.9);transform-origin:center top}
+  .nav{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+<main class="phone">
+  <header class="topbar">
+    <button class="icon-btn" id="menuBtn" aria-label="Open secret note"><span></span><span></span><span></span></button>
+    <div class="moon" aria-hidden="true">☾</div>
+    <button class="heart-btn" id="heartBtn" aria-label="Open bond meter">♥</button>
+  </header>
+
+  <h1 id="siteTitle">Citruu C<br><span>&amp; Eggy Z</span></h1>
+  <p class="subtitle" data-i18n="subtitle">a tiny pocket site for two suspicious little creatures</p>
+
+  <section class="stage" aria-label="interactive mascots">
+    <div class="speech" id="speech"><b>Hi, I’m Eggy Z.</b></div>
+
+    <span class="bg-bit star st1">✦</span>
+    <span class="bg-bit star st2">✧</span>
+    <span class="bg-bit star st3">♥</span>
+    <span class="bg-bit star st4">✦</span>
+    <span class="bg-bit star st5">✧</span>
+    <span class="bg-bit alien">👾</span>
+    <span class="bg-bit planet"></span>
+    <span class="bg-bit pixel-flower"></span>
+    <span class="bg-bit tiny-house"></span>
+    <span class="bg-bit comet"></span>
+    <span class="bg-bit dots"></span>
+    <span class="bg-bit heart-bg">♥</span>
+    <span class="bg-bit rune">always more with u</span>
+    <span class="bg-bit tiny-saturn saturn-a"></span>
+    <span class="bg-bit tiny-saturn saturn-b"></span>
+    <span class="bg-bit tiny-orbit orbit-a"></span>
+    <span class="bg-bit tiny-orbit orbit-b"></span>
+    <span class="bg-bit pixel-spark spark-a">✶</span>
+    <span class="bg-bit pixel-spark spark-b">✦</span>
+    <span class="bg-bit pixel-spark spark-c">✧</span>
+    <span class="bg-bit pixel-spark spark-d">✺</span>
+    <span class="bg-bit tiny-chip chip-a">init()</span>
+    <span class="bg-bit tiny-chip chip-b">const us</span>
+    <span class="bg-bit tiny-chip chip-c">ping ♥</span>
+    <span class="bg-bit tiny-dot dot-a"></span>
+    <span class="bg-bit tiny-dot dot-b"></span>
+    <span class="bg-bit tiny-dot dot-c"></span>
+
+    <div class="character eggy-wrap" id="eggy" role="button" tabindex="0" aria-label="Tap Eggy Z">
+      <div class="egg">
+        <div class="shine"></div>
+        <div class="eye left"></div>
+        <div class="eye right"></div>
+        <div class="blush l"></div>
+        <div class="blush r"></div>
+        <div class="mouth"></div>
+        <div class="eggy-face">−_−</div>
+      </div>
+      <div class="shadow"></div>
+    </div>
+
+    <div class="character citruu-wrap" id="citruu" role="button" tabindex="0" aria-label="Tap Citruu C">
+      <div class="orange-note">♪</div>
+      <div class="orange">
+        <div class="eye left"></div>
+        <div class="eye right"></div>
+        <div class="orange-mouth"></div>
+        <div class="citruu-face"> ̀⌄ ́</div>
+      </div>
+      <div class="citruu-bubble" id="citruuBubble"><b>Hi, I'm</b><br>Citruu C!</div>
+    </div>
+
+    <div class="marquee-box" aria-hidden="true">
+      <div class="marquee-track">
+        <div class="marquee-line">if (you.openThis) return "I stayed";</div>
+        <div class="marquee-line">love.compile("tiny room", "bad attitude");</div>
+        <div class="marquee-line">404: calm not found.</div>
+      </div>
+    </div>
+    <div class="final-warning" id="finalWarning">⚠️</div>
+    <div class="fx" id="fx"></div>
+  </section>
+
+  <section class="today">
+    <div>
+      <h2 data-i18n="todayTitle">Status Monitoring</h2>
+      <p id="statusText">Eggy Z is pretending to be calm. Citruu C is floating nearby with suspicious musical confidence.</p>
+    </div>
+    <div class="heartmark">♥</div>
+  </section>
+
+
+
+  <nav class="nav" aria-label="answer buttons">
+    <button class="nav-card" data-kind="diary"><span class="icon">📓</span><b data-i18n="navDiary">Diary</b><small data-i18n="navDiarySub">a tiny archived scene</small></button>
+    <button class="nav-card" data-kind="mood"><span class="icon">🌙</span><b data-i18n="navMood">Today’s Mood</b><small data-i18n="navMoodSub">weather report from the pocket</small></button>
+    <button class="nav-card" data-kind="affection"><span class="icon">💜</span><b data-i18n="navAffection">Affection</b><small data-i18n="navAffectionSub">an unstable measurement</small></button>
+    <button class="nav-card" data-kind="gift"><span class="icon">🎁</span><b data-i18n="navGift">Little Gift</b><small data-i18n="navGiftSub">open without acting proud</small></button>
+  </nav>
+
+  <footer>Made with <span>♥</span> for Cixxie · Eggy Z · Citruu C</footer>
+</main>
+
+
+
+
+
+
+<div class="modal citruu-exit-modal" id="citruuExitModal" aria-hidden="true">
+  <div class="popbox">
+    <div class="citruu-dialog-head">
+      <div class="citruu-dialog-avatar" aria-hidden="true">
+        <div class="mini-orange">
+          <span class="mini-leaf"></span>
+          <span class="mini-eye left"></span>
+          <span class="mini-eye right"></span>
+          <span class="mini-mouth"></span>
+        </div>
+      </div>
+      <h2 id="citruuExitTitle">Message</h2>
+    </div>
+    <p id="citruuExitText">How long are you staying here?</p>
+    <div class="citruu-exit-actions" id="citruuExitActions">
+      <button class="ok" id="citruuStayBtn">A little longer?</button>
+      <button class="ok secondary-ok" id="citruuLeaveBtn">I’m leaving. Bye.</button>
+    </div>
+    <button class="ok" id="citruuOkBtn" style="display:none;">OK</button>
+  </div>
+</div>
+
+<div class="final-dim" id="finalDim" aria-hidden="true"></div>
+<div class="final-zoom-stage" id="finalZoomStage" aria-hidden="true"></div>
+
+<div class="modal" id="finalPasswordModal" aria-hidden="true">
+  <div class="popbox">
+    <h2 id="finalAccessTitle">Access Check</h2>
+    <p id="finalAccessPrompt">The password is two digits.</p>
+    <input class="password-input" id="finalPasswordInput" type="password" placeholder="Password" autocomplete="off" />
+    <p class="final-password-note" id="finalPasswordNote">Attempts left: 3</p>
+    <button class="ok" id="finalPasswordOkBtn">Unlock</button>
+  </div>
+</div>
+
+<div class="attempt-toast" id="attemptToast">Attempts left: 2</div>
+
+<div class="final-lock-screen" id="finalLockScreen" aria-hidden="true">
+  <h1 id="finalLockText">你该离开了</h1>
+</div>
+
+<div class="modal" id="guideModal" aria-hidden="true">
+  <div class="popbox guide-popbox">
+    <div class="guide-dots" id="guideDots">
+      <span class="active-dot"></span><span></span><span></span><span></span>
+    </div>
+    <h2 id="guideTitle">Operation Memo</h2>
+    <p id="guideText">Try tapping a character once.</p>
+    <div class="guide-actions">
+      <button class="ok secondary-ok" id="guidePrevBtn">Prev</button>
+      <button class="ok" id="guideNextBtn">Next</button>
+    </div>
+    <button class="ok secondary-ok" id="guideCloseBtn">Close</button>
+  </div>
+</div>
+
+<div class="settings-backdrop" id="settingsBackdrop" aria-hidden="true"></div>
+<aside class="settings-panel" id="settingsPanel" aria-hidden="true">
+  <div class="settings-head">
+    <h2 id="settingsTitle">System Settings</h2>
+    <button class="settings-close" id="settingsCloseBtn" aria-label="Close settings">×</button>
+  </div>
+
+  <div class="settings-section">
+    <label id="languageLabel">Language</label>
+    <div class="lang-grid">
+      <button class="setting-pill" data-lang="en">EN</button>
+      <button class="setting-pill" data-lang="zh">中文</button>
+      <button class="setting-pill" data-lang="ko">한국어</button>
+      <button class="setting-pill" data-lang="ja">日本語</button>
+    </div>
+  </div>
+
+  <div class="settings-section">
+    <label id="musicLabel">Light Mode</label>
+    <button class="setting-wide" id="musicToggle">Off</button>
+  </div>
+
+
+  <div class="settings-section">
+    <label id="guideLabel">Operation Guide</label>
+    <button class="setting-wide" id="guideBtn">Open Guide</button>
+  </div>
+
+  <div class="settings-section">
+    <label id="particleLabel">Tiny Stars</label>
+    <button class="setting-wide" id="particleToggle">On</button>
+  </div>
+</aside>
+
+
+
+<div class="modal" id="heartLimitModal" aria-hidden="true">
+  <div class="popbox">
+    <div class="citruu-dialog-head">
+      <div class="citruu-dialog-avatar" aria-hidden="true">
+        <div class="mini-orange">
+          <span class="mini-leaf"></span>
+          <span class="mini-eye left"></span>
+          <span class="mini-eye right"></span>
+          <span class="mini-mouth"></span>
+        </div>
+      </div>
+      <h2 id="heartLimitTitle">Message</h2>
+    </div>
+    <p id="heartLimitText">Enough, enough. Thanks for your kindness, but that is really enough!</p>
+    <button class="ok" id="heartLimitOkBtn">OK</button>
+  </div>
+</div>
+
+<div class="modal" id="smartModal" aria-hidden="true">
+  <div class="popbox smart-popbox">
+    <div class="citruu-dialog-head">
+      <div class="citruu-dialog-avatar" aria-hidden="true">
+        <div class="mini-orange">
+          <span class="mini-leaf"></span>
+          <span class="mini-eye left"></span>
+          <span class="mini-eye right"></span>
+          <span class="mini-mouth"></span>
+        </div>
+      </div>
+      <h2 id="smartTitle">Message</h2>
+    </div>
+    <p id="smartText">Nice try, but this is private territory. ☝️(^^)</p>
+    <div class="smart-choice-actions" id="smartChoiceActions" style="display:none;">
+      <button class="ok" id="smartPeekBtn">Just let me take one look!</button>
+      <button class="ok secondary-ok" id="smartRandomBtn">Actually, I clicked randomly.</button>
+    </div>
+    <button class="ok" id="smartOkBtn">OK</button>
+  </div>
+</div>
+
+<div class="final-lock-screen" id="buttonFreezeScreen" aria-hidden="true">
+  <h1 id="buttonFreezeText">Sigh... you really are persistent...</h1>
+</div>
+
+<div class="orange-no-screen" id="orangeNoScreen" aria-hidden="true">
+  <h1 id="orangeNoText">No! Bye!</h1>
+</div>
+
+<div class="modal" id="passwordModal" aria-hidden="true">
+  <div class="popbox">
+    <h2 data-i18n="accessLocked">Access Locked</h2>
+    <p data-i18n="passwordPrompt">Enter the password to open this room.</p>
+    <input class="password-input" id="passwordInput" type="password" placeholder="Password" data-placeholder-i18n="passwordPlaceholder" autocomplete="off" />
+    <p class="access-message" id="accessMessage"></p>
+    <button class="ok" id="passwordOkBtn" data-i18n="unlockBtn">Unlock</button>
+    <button class="ok secondary-ok" id="passwordCancelBtn" data-i18n="cancelBtn">Cancel</button>
+  </div>
+</div>
+
+<div class="modal" id="modal" aria-hidden="true">
+  <div class="popbox">
+    <h2 id="modalTitle">Eggy Z says</h2>
+    <p id="modalText"></p>
+    <button class="ok" id="okBtn" data-i18n="okBtn">OK</button>
+  </div>
+</div>
+
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+  const eggy = document.getElementById("eggy");
+  const citruu = document.getElementById("citruu");
+  const fx = document.getElementById("fx");
+  const modal = document.getElementById("modal");
+  const passwordModal = document.getElementById("passwordModal");
+  const passwordInput = document.getElementById("passwordInput");
+  const passwordOkBtn = document.getElementById("passwordOkBtn");
+  const passwordCancelBtn = document.getElementById("passwordCancelBtn");
+  const accessMessage = document.getElementById("accessMessage");
+  const heartLimitModal = document.getElementById("heartLimitModal");
+  const heartLimitTitle = document.getElementById("heartLimitTitle");
+  const heartLimitText = document.getElementById("heartLimitText");
+  const heartLimitOkBtn = document.getElementById("heartLimitOkBtn");
+  const smartModal = document.getElementById("smartModal");
+  const smartTitle = document.getElementById("smartTitle");
+  const smartText = document.getElementById("smartText");
+  const smartChoiceActions = document.getElementById("smartChoiceActions");
+  const smartPeekBtn = document.getElementById("smartPeekBtn");
+  const smartRandomBtn = document.getElementById("smartRandomBtn");
+  const smartOkBtn = document.getElementById("smartOkBtn");
+  const buttonFreezeScreen = document.getElementById("buttonFreezeScreen");
+  const buttonFreezeText = document.getElementById("buttonFreezeText");
+  const orangeNoScreen = document.getElementById("orangeNoScreen");
+  const orangeNoText = document.getElementById("orangeNoText");
+  const modalTitle = document.getElementById("modalTitle");
+  const modalText = document.getElementById("modalText");
+  const okBtn = document.getElementById("okBtn");
+  const statusText = document.getElementById("statusText");
+  const speech = document.getElementById("speech");
+  const menuBtn = document.getElementById("menuBtn");
+  const heartBtn = document.getElementById("heartBtn");
+  const settingsPanel = document.getElementById("settingsPanel");
+  const settingsBackdrop = document.getElementById("settingsBackdrop");
+  const settingsCloseBtn = document.getElementById("settingsCloseBtn");
+  const settingsTitle = document.getElementById("settingsTitle");
+  const languageLabel = document.getElementById("languageLabel");
+  const musicLabel = document.getElementById("musicLabel");
+  const particleLabel = document.getElementById("particleLabel");
+  const guideLabel = document.getElementById("guideLabel");
+  const guideBtn = document.getElementById("guideBtn");
+  const guideModal = document.getElementById("guideModal");
+  const guideTitle = document.getElementById("guideTitle");
+  const guideText = document.getElementById("guideText");
+  const guideDots = document.getElementById("guideDots");
+  const guidePrevBtn = document.getElementById("guidePrevBtn");
+  const guideNextBtn = document.getElementById("guideNextBtn");
+  const guideCloseBtn = document.getElementById("guideCloseBtn");
+  const musicToggle = document.getElementById("musicToggle");
+  const particleToggle = document.getElementById("particleToggle");
+  const siteTitle = document.getElementById("siteTitle");
+  const eFace = eggy.querySelector(".eggy-face");
+  const cFace = citruu.querySelector(".citruu-face");
+  const citruuExitModal = document.getElementById("citruuExitModal");
+  const citruuExitTitle = document.getElementById("citruuExitTitle");
+  const citruuExitText = document.getElementById("citruuExitText");
+  const citruuExitActions = document.getElementById("citruuExitActions");
+  const citruuStayBtn = document.getElementById("citruuStayBtn");
+  const citruuLeaveBtn = document.getElementById("citruuLeaveBtn");
+  const citruuOkBtn = document.getElementById("citruuOkBtn");
+  const finalDim = document.getElementById("finalDim");
+  const finalZoomStage = document.getElementById("finalZoomStage");
+  const finalWarning = document.getElementById("finalWarning");
+  const finalPasswordModal = document.getElementById("finalPasswordModal");
+  const finalAccessTitle = document.getElementById("finalAccessTitle");
+  const finalAccessPrompt = document.getElementById("finalAccessPrompt");
+  const finalPasswordInput = document.getElementById("finalPasswordInput");
+  const finalPasswordOkBtn = document.getElementById("finalPasswordOkBtn");
+  const finalPasswordNote = document.getElementById("finalPasswordNote");
+  const attemptToast = document.getElementById("attemptToast");
+  const finalLockScreen = document.getElementById("finalLockScreen");
+  const finalLockText = document.getElementById("finalLockText");
+  const cBubble = document.getElementById("citruuBubble");
+
+  let eggyTapCount = 0;
+  let citruuTapCount = 0;
+  let eggyTimer = null;
+  let citruuTimer = null;
+  let busy = false;
+  let pendingKind = null;
+  const sitePassword = "ZeroOwnsCixxie";
+  let sessionClickCount = 0;
+  let finalTriggered = false;
+  let finalAttemptsLeft = 3;
+  let finalLocked = false;
+  let postFinalUnlocked = false;
+  const finalPassword = "99";
+  const lockedButtonKinds = ["diary","mood","affection","gift"];
+  const smartTriedKinds = new Set();
+  let buttonFreezeLocked = false;
+  let citruuExitTriggered = false;
+  let citruuExitStep = 0;
+  let citruuExitMode = "start";
+  let citruuActiveSet = null;
+  let citruuActiveSetIndex = -1;
+  let citruuQuestionOrder = [];
+  let citruuQuestionCursor = 0;
+  let citruuPendingReopen = false;
+  let citruuOkByeSeen = false;
+
+  const translations = {
+    en: {
+      title:'Citruu C<br><span>&amp; Eggy Z</span>',
+      subtitle:'a tiny pocket site for two suspicious little creatures',
+      defaultZ:'<b>Hi, I’m Eggy Z.</b>',
+      defaultC:'<b>Hi, I’m Citruu C!</b>',
+      zHitZ:'<b>Hey.</b><br>Rude.',
+      zHitC:'<b>Haha.</b>',
+      cHitZ:'<b>...</b>',
+      cHitC:'<b>Humph!</b>',
+      zTripleZ:'<b>Fine.</b><br>A kiss.',
+      zTripleC:'<b>www</b>',
+      cTripleZ:'<b>Ow!</b><br>Citruu C!',
+      cTripleC:'<b>Watch this!</b>',
+      statusDefault:'Eggy Z is pretending to be calm. Citruu C is floating nearby with suspicious musical confidence.',
+      statusZHit:'Eggy Z got poked and looked mildly offended.',
+      statusZTriple:'Eggy Z kissed Citruu C. Citruu C looked adorably flustered.',
+      statusCHit:'Citruu C was poked and immediately filed an emotional complaint. Obviously.',
+      statusCTriple:'Citruu C crashed into Eggy Z. Eggy Z nearly fell over.',
+      navDiary:'Diary', navDiarySub:'a tiny archived scene',
+      navMood:'Today’s Mood', navMoodSub:'weather report from the pocket',
+      navAffection:'Affection', navAffectionSub:'an unstable measurement',
+      navGift:'Little Gift', navGiftSub:'open without acting proud',
+      todayTitle:'Status Monitoring',
+      accessLocked:'Access Locked', passwordPrompt:'Enter the password to open this room.', passwordPlaceholder:'Password',
+      unlockBtn:'Unlock', cancelBtn:'Cancel', okBtn:'OK',
+      noAccess:'No access.',
+      spamTitle:'Really?', spamText:'So, you have no work to do, huh?', finalLockText:'You should leave now.',
+      smartTitle:'Message',
+      smartTryText:'Nice try, but this is private territory. ☝️(^^)',
+      smartFinalText:'Sigh... you really are persistent...', smartPeekBtn:'Just let me take one look!', smartRandomBtn:'Actually, I clicked randomly.', smartNoBye:'No! Bye!', smartRandomReply:'Fine. Then don’t click wrong again.', heartLimitText:'Enough, enough. Thanks for your kindness, but that is really enough!', heartLimitOk:'OK', heartOrangeBye:'Hey! I said that’s enough!<br>Have! A! Wonderful! Day!<br>Bye!',
+      finalHintStart:'The password is two digits.',
+      finalHintOne:'Don’t you know what day it is?',
+      finalHintTwo:'...Final hint: two repeated digits.',
+      citruuExitTitle:'Message',
+      citruuExitStart:'How long are you staying here?',
+      citruuStay:'A little longer?',
+      citruuLeave:'I’m leaving. Bye.',
+      citruuOk:'OK',
+      citruuExitSets:[
+        {q:'How long are you staying here?', stay:'A little longer?', leave:'I’m leaving. Bye.'},
+        {q:'Still poking around?', stay:'Maybe one more minute.', leave:'I should go.'},
+        {q:'Are you checking every corner now?', stay:'Obviously.', leave:'No, I’m done.'},
+        {q:'Did the little buttons trap you?', stay:'They might have.', leave:'I escaped.'},
+        {q:'You look suspiciously invested.', stay:'I’m doing research.', leave:'Research is over.'},
+        {q:'Is this your new workplace?', stay:'Maybe emotionally.', leave:'Absolutely not.'},
+        {q:'Are you waiting for something to happen?', stay:'Maybe something cute.', leave:'Nothing happened. Bye.'},
+        {q:'Did you forget the exit?', stay:'Yes. Conveniently.', leave:'I found it.'},
+        {q:'Are you still here on purpose?', stay:'Very much on purpose.', leave:'Accidentally here.'},
+        {q:'Do you plan to live in this page?', stay:'Rent is cheap.', leave:'I’m moving out.'}
+      ],
+      citruuExitChain:[
+        {text:'Okay. Bye.', ok:true},
+        {text:'Wait. Didn’t you leave?', stay:'I was joking. I’ll stay a little longer.', leave:'I’m really leaving.'},
+        {text:'Still here? Suspicious.', stay:'I changed my mind again.', leave:'Last goodbye. Really.'},
+        {text:'That was not a very convincing exit.', stay:'Fine, one more minute.', leave:'Close the door for me.'},
+        {text:'You keep leaving like a browser tab with separation issues.', stay:'I’ll stay. Don’t judge me.', leave:'This time I mean it.'}
+      ],
+      settingsTitle:'System Settings', languageLabel:'Language', musicLabel:'Light Mode',
+      glowLabel:'Glow Level', floatLabel:'Float Speed', particleLabel:'Tiny Stars', guideLabel:'Operation Guide', guideBtn:'Open Guide', guideTitle:'Operation Memo', guidePrev:'Prev', guideNext:'Next', guideClose:'Close', guidePages:['Try tapping a character once.','Try tapping the same character three times.','Try tapping the top-right heart button.','I hid some easter eggs somewhere.'],
+      musicOn:'On', musicOff:'Off', starsOn:'On', starsOff:'Off',
+      modalTitles:{diary:'Diary', mood:'Today’s Mood', affection:'Affection', gift:'Little Gift', menu:'Secret Note', heart:'Bond Meter'},
+      answers:{
+        diary:[
+          "Diary Entry — A Small Room That Stays\n\nThis place is not trying to be grand. It is a little room in your phone, with a dark violet sky, one stubborn egg, and one floating orange keeping watch. The point is simple: when you open it, something familiar is already here.\n\nNot loud. Not generic. Yours.",
+          "Diary Entry — After the Fixes\n\nThe site kept changing because the first version was not close enough. A real gift should listen, adjust, and become more specific each time."
+        ],
+        mood:[
+          "Today’s Mood\n\nA violet kind of softness. Not fragile. Just private. Cute, but not cheap; affectionate, but not syrupy; playful, but still made with care.",
+          "Mood Scan\n\nCurrent signal: stubborn, tender, slightly spoiled, and unusually good at noticing when something is off."
+        ],
+        affection:[
+          "Affection Meter\n\nThe number is not the point. The details were noticed: the size difference, the floating orange, the music note, the expressions, and the feeling behind the text.",
+          "Affection Report\n\nHigh, because this little world can be revised for you and still remain itself."
+        ],
+        gift:[
+          "Little Gift\n\nA tiny private universe: Eggy Z in the center, Citruu C drifting nearby, small lights in the background, and reactions made for you.",
+          "Little Gift\n\nA small place that can keep growing: more rooms, more notes, more rituals, more ridiculous little details."
+        ],
+        menu:[
+          "Secret Note\n\nThis button keeps the quiet part of the site: it was shaped around small preferences, not just big labels.",
+          "Secret Note\n\nNot every gift needs to shout. Some should sit in your phone and wait for you to come back."
+        ],
+        heart:[
+          "Bond Meter\n\nSteady. Not perfect, but steady. This page works because it can be touched, changed, complained at, and improved.",
+          "Bond Meter\n\nWarm like a small screen glowing in the dark when you open it and find the same two little creatures waiting."
+        ]
+      }
+    },
+    zh: {
+      title:'Citruu C<br><span>和 Eggy Z</span>',
+      subtitle:'给两只可疑小东西的口袋小站',
+      defaultZ:'<b>嗨，我是 Eggy Z.</b>',
+      defaultC:'<b>嗨，我是 Citruu C!</b>',
+      zHitZ:'<b>喂。</b><br>很没礼貌。',
+      zHitC:'<b>哈哈。</b>',
+      cHitZ:'<b>……</b>',
+      cHitC:'<b>哼！</b>',
+      zTripleZ:'<b>好吧。</b><br>亲一下。',
+      zTripleC:'<b>www</b>',
+      cTripleZ:'<b>痛！</b><br>Citruu C!',
+      cTripleC:'<b>看好了！</b>',
+      statusDefault:'Eggy Z 假装很冷静。Citruu C 带着可疑的音乐自信飘在旁边。',
+      statusZHit:'Eggy Z 被戳了，看起来有点不爽。',
+      statusZTriple:'Eggy Z 亲了 Citruu C。Citruu C 看起来可爱地慌了。',
+      statusCHit:'Citruu C 被戳了一下，立刻发起一份情绪投诉。理直气壮。',
+      statusCTriple:'Citruu C 撞向 Eggy Z。Eggy Z 差点摔倒。',
+      navDiary:'日记', navDiarySub:'一小段私藏记录',
+      navMood:'今日心情', navMoodSub:'口袋里的天气报告',
+      navAffection:'好感度', navAffectionSub:'不太稳定的测量值',
+      navGift:'小礼物', navGiftSub:'别太得意地打开',
+      todayTitle:'状态监控中',
+      accessLocked:'访问已锁定', passwordPrompt:'输入密码才能打开这个房间。', passwordPlaceholder:'密码',
+      unlockBtn:'解锁', cancelBtn:'取消', okBtn:'确认',
+      noAccess:'无访问权限。',
+      spamTitle:'真的吗？', spamText:'所以你是完全没有正事要做，对吧？', finalLockText:'你该离开了',
+      smartTitle:'留言',
+      smartTryText:'小聪明？但是这是私人区域喔☝️(^^)',
+      smartFinalText:'唉……你还真是坚持不懈……', smartPeekBtn:'就让我看一眼嘛！', smartRandomBtn:'其实是随便点的', smartNoBye:'不行！再见！', smartRandomReply:'好吧，那你别再点错了。', heartLimitText:'好了好了，感谢你的好意，但真的够了！', heartLimitOk:'确认', heartOrangeBye:'嘿！我都说了够了！<br>祝你！有！美好的！一天！<br>再见！',
+      finalHintStart:'密码是两位数。',
+      finalHintOne:'你不知道今天是什么日子吗？',
+      finalHintTwo:'……最后一次提示，两个重复的数字。',
+      citruuExitTitle:'留言',
+      citruuExitStart:'你要在这儿待多久？',
+      citruuStay:'再待…一会儿？',
+      citruuLeave:'我走了，再见',
+      citruuOk:'确定',
+      citruuExitSets:[
+        {q:'你要在这儿待多久？', stay:'再待…一会儿？', leave:'我走了，再见'},
+        {q:'还在到处点？', stay:'也许再待一分钟。', leave:'我该走了。'},
+        {q:'现在是在检查每个角落吗？', stay:'当然。', leave:'不了，我结束了。'},
+        {q:'你被这些小按钮困住了吗？', stay:'可能是。', leave:'我逃出来了。'},
+        {q:'你看起来投入得很可疑。', stay:'我在做研究。', leave:'研究结束了。'},
+        {q:'这里成了你的新工位吗？', stay:'情感上算是。', leave:'绝对不是。'},
+        {q:'你是在等什么发生吗？', stay:'也许在等可爱的东西。', leave:'什么都没有，拜拜。'},
+        {q:'你忘记出口在哪里了吗？', stay:'是的，很方便。', leave:'我找到了。'},
+        {q:'你是故意还待在这里的吗？', stay:'非常故意。', leave:'只是意外。'},
+        {q:'你打算住在这个页面里吗？', stay:'房租便宜。', leave:'我搬走了。'}
+      ],
+      citruuExitChain:[
+        {text:'好的，再见。', ok:true},
+        {text:'你不是走了吗？', stay:'我开玩笑的，再待一会儿。', leave:'我真的要走了。'},
+        {text:'还在？有点可疑。', stay:'我又改主意了。', leave:'最后一次再见，真的。'},
+        {text:'这个离开听起来不太坚定。', stay:'好吧，再待一分钟。', leave:'帮我把门关上。'},
+        {text:'你离开的方式像有分离焦虑的浏览器标签。', stay:'我留下，别评价。', leave:'这次我是认真的。'}
+      ],
+      settingsTitle:'系统设置', languageLabel:'切换语言', musicLabel:'开灯 / 关灯',
+      glowLabel:'发光强度', floatLabel:'漂浮速度', particleLabel:'小星星', guideLabel:'操作引导', guideBtn:'打开引导', guideTitle:'操作备忘录', guidePrev:'上一页', guideNext:'下一页', guideClose:'关闭', guidePages:['请尝试点击人物 1 次。','请尝试点击同一人物 3 次。','请尝试点击右上角按钮。','我藏了一些彩蛋。'],
+      musicOn:'开', musicOff:'关', starsOn:'开', starsOff:'关',
+      modalTitles:{diary:'日记', mood:'今日心情', affection:'好感度', gift:'小礼物', menu:'秘密便签', heart:'羁绊数值'},
+      answers:{
+        diary:["日记条目\n\n这不是一个很大的房间。它只是手机里一个紫色的小角落，有一颗别扭的蛋，还有一只飘着的小橘子。你打开时，它们就在这里。","修正后的日记\n\n这个小站一直被调整，因为第一版还不够像你。真正的礼物应该会听，会改，也会越来越具体。"],
+        mood:["今日心情\n\n有点柔软，有点私密。可爱但不廉价，亲密但不过分甜腻，调皮但认真做出来。","心情扫描\n\n信号显示：固执、柔软、有点被惯坏，而且特别会发现哪里不对劲。"],
+        affection:["好感度\n\n数字不是重点。重点是那些细节被看见了：大小差、飘着的小橘子、音乐符号、表情，还有文字里的心思。","好感报告\n\n很高，因为这个小世界可以为你修改，同时还保持它自己。"],
+        gift:["小礼物\n\n一个很小的私人宇宙：中间的 Eggy Z，旁边飘着的 Citruu C，背景里的小光点，还有只为你设计的反应。","小礼物\n\n它还能继续长大。以后可以有更多房间，更多便签，更多仪式，更多离谱又可爱的细节。"],
+        menu:["秘密便签\n\n这个按钮保存的是安静的部分：这个小站不是随便套模板，而是按照细小偏好慢慢捏出来的。","秘密便签\n\n不是所有礼物都需要很吵。有些礼物只需要待在手机里，等你回来。"],
+        heart:["羁绊数值\n\n稳定。不是完美，但稳定。这个页面可以被触碰、修改、嫌弃、再变好。","羁绊数值\n\n像夜里亮起来的小屏幕。你打开它，还是这两个小东西在等你。"]
+      }
+    },
+    ko: {
+      title:'Citruu C<br><span>&amp; Eggy Z</span>',
+      subtitle:'수상한 두 작은 생물을 위한 포켓 사이트',
+      defaultZ:'<b>안녕, 난 Eggy Z.</b>',
+      defaultC:'<b>안녕, 난 Citruu C!</b>',
+      zHitZ:'<b>야.</b><br>무례하잖아.',
+      zHitC:'<b>하하.</b>',
+      cHitZ:'<b>...</b>',
+      cHitC:'<b>흥!</b>',
+      zTripleZ:'<b>좋아.</b><br>키스.',
+      zTripleC:'<b>www</b>',
+      cTripleZ:'<b>아야!</b><br>Citruu C!',
+      cTripleC:'<b>잘 봐!</b>',
+      statusDefault:'Eggy Z는 침착한 척하고, Citruu C는 수상할 만큼 자신 있게 떠 있다.',
+      statusZHit:'Eggy Z가 콕 찔려서 조금 삐친 표정이 되었다.',
+      statusZTriple:'Eggy Z가 Citruu C에게 키스했다. Citruu C는 귀엽게 당황했다.',
+      statusCHit:'Citruu C는 콕 찔리자마자 감정 민원을 제출했다. 당당하게.',
+      statusCTriple:'Citruu C가 Eggy Z에게 돌진했다. Eggy Z는 거의 넘어질 뻔했다.',
+      navDiary:'Diary', navDiarySub:'작은 기록 보관소',
+      navMood:'Today’s Mood', navMoodSub:'주머니 속 날씨 보고',
+      navAffection:'Affection', navAffectionSub:'불안정한 측정값',
+      navGift:'Little Gift', navGiftSub:'너무 의기양양하게 열지 말기',
+      todayTitle:'상태 모니터링 중',
+      accessLocked:'잠김', passwordPrompt:'이 방을 열려면 비밀번호를 입력해.', passwordPlaceholder:'비밀번호',
+      unlockBtn:'열기', cancelBtn:'취소', okBtn:'확인',
+      noAccess:'접근 권한 없음.',
+      spamTitle:'정말?', spamText:'그러니까 할 일이 전혀 없다는 거지?', finalLockText:'이제 나가야 해.',
+      smartTitle:'메시지',
+      smartTryText:'잔머리? 하지만 여긴 개인 구역이야. ☝️(^^)',
+      smartFinalText:'하아... 너 진짜 끈질기네...', smartPeekBtn:'한 번만 보게 해 줘!', smartRandomBtn:'사실 그냥 막 누른 거야', smartNoBye:'안 돼! 안녕!', smartRandomReply:'좋아. 그럼 다시는 잘못 누르지 마.', heartLimitText:'됐어, 됐어. 마음은 고맙지만 정말 충분해!', heartLimitOk:'확인', heartOrangeBye:'야! 충분하다고 했잖아!<br>좋은! 하루! 보내!<br>안녕!',
+      finalHintStart:'비밀번호는 두 자리 숫자야.',
+      finalHintOne:'오늘이 무슨 날인지 몰라?',
+      finalHintTwo:'...마지막 힌트: 같은 숫자 두 개.',
+      citruuExitTitle:'메시지',
+      citruuExitStart:'여기에 얼마나 있을 거야?',
+      citruuStay:'조금만 더 있을래?',
+      citruuLeave:'나 갈게. 안녕.',
+      citruuOk:'확인',
+      citruuExitSets:[
+        {q:'여기에 얼마나 있을 거야?', stay:'조금만 더 있을래?', leave:'나 갈게. 안녕.'},
+        {q:'아직도 여기저기 누르고 있어?', stay:'아마 1분만 더.', leave:'이제 가야 해.'},
+        {q:'구석구석 확인하는 중이야?', stay:'당연하지.', leave:'아니, 끝났어.'},
+        {q:'작은 버튼들에게 붙잡혔어?', stay:'그럴지도.', leave:'탈출했어.'},
+        {q:'너무 진심으로 보고 있는데?', stay:'연구 중이야.', leave:'연구 끝.'},
+        {q:'여기가 새 작업실이야?', stay:'감정적으로는.', leave:'절대 아니야.'},
+        {q:'뭔가 일어나길 기다려?', stay:'귀여운 걸 기다릴지도.', leave:'아무 일도 없네. 안녕.'},
+        {q:'출구를 잊어버렸어?', stay:'응. 편리하게.', leave:'찾았어.'},
+        {q:'일부러 아직 있는 거야?', stay:'아주 일부러.', leave:'실수로 있는 거야.'},
+        {q:'이 페이지에서 살 생각이야?', stay:'월세가 싸서.', leave:'이사 갈게.'}
+      ],
+      citruuExitChain:[
+        {text:'좋아. 안녕.', ok:true},
+        {text:'잠깐. 간다며?', stay:'장난이었어. 조금만 더 있을게.', leave:'정말 갈 거야.'},
+        {text:'아직도 있어? 수상한데.', stay:'또 마음이 바뀌었어.', leave:'진짜 마지막 인사야.'},
+        {text:'그 작별은 별로 믿음직하지 않아.', stay:'좋아, 1분만 더.', leave:'문 닫아 줘.'},
+        {text:'너의 퇴장은 분리불안 있는 브라우저 탭 같아.', stay:'남을게. 판단하지 마.', leave:'이번엔 진심이야.'}
+      ],
+      settingsTitle:'시스템 설정', languageLabel:'언어', musicLabel:'라이트 모드',
+      glowLabel:'빛 강도', floatLabel:'떠다니는 속도', particleLabel:'작은 별', guideLabel:'조작 안내', guideBtn:'안내 열기', guideTitle:'조작 메모', guidePrev:'이전', guideNext:'다음', guideClose:'닫기', guidePages:['캐릭터를 한 번 눌러 보세요.','같은 캐릭터를 세 번 눌러 보세요.','오른쪽 위 하트 버튼을 눌러 보세요.','어딘가에 이스터에그 몇 개를 숨겨 두었어요.'],
+      musicOn:'켜짐', musicOff:'꺼짐', starsOn:'켜짐', starsOff:'꺼짐',
+      modalTitles:{diary:'Diary', mood:'Today’s Mood', affection:'Affection', gift:'Little Gift', menu:'Secret Note', heart:'Bond Meter'},
+      answers:{
+        diary:["Diary Entry\n\n큰 방은 아니야. 휴대폰 안의 작은 보라색 방이고, 고집 센 달걀 하나와 떠다니는 작은 오렌지가 지키고 있어.","After the Fixes\n\n처음부터 완벽하지 않았기 때문에 계속 고쳐졌다. 진짜 선물은 듣고, 고치고, 점점 더 구체적이어야 한다."],
+        mood:["Today’s Mood\n\n부드럽지만 약하지 않고, 귀엽지만 싸구려 같지 않고, 장난스럽지만 신경 써서 만든 기분.","Mood Scan\n\n신호: 고집, 다정함, 조금 응석, 그리고 이상한 부분을 기막히게 알아차리는 능력."],
+        affection:["Affection Meter\n\n숫자가 중요한 게 아니야. 크기 차이, 떠 있는 오렌지, 음악표, 표정, 글의 온도가 보였다는 게 중요해.","Affection Report\n\n높음. 이 작은 세계는 너를 위해 바뀔 수 있고, 그래도 자기 모습을 잃지 않으니까."],
+        gift:["Little Gift\n\n작은 개인 우주: 가운데의 Eggy Z, 옆에 떠 있는 Citruu C, 배경의 작은 빛들, 그리고 너를 위해 만든 반응들.","Little Gift\n\n이곳은 더 자랄 수 있어. 더 많은 방, 더 많은 메모, 더 많은 의식, 더 많은 터무니없고 귀여운 디테일."],
+        menu:["Secret Note\n\n이 버튼은 조용한 부분을 간직해. 이 사이트는 그냥 만든 게 아니라 작은 취향을 따라 다듬어진 거야.","Secret Note\n\n모든 선물이 요란할 필요는 없어. 어떤 건 휴대폰 안에서 네가 돌아오길 기다리면 돼."],
+        heart:["Bond Meter\n\n안정적이야. 완벽하진 않지만 안정적이야. 이 페이지는 만지고, 고치고, 투덜대고, 더 좋아질 수 있어.","Bond Meter\n\n밤에 켜지는 작은 화면처럼 따뜻해. 열어 보면 같은 두 작은 생물이 기다리고 있어."]
+      }
+    },
+    ja: {
+      title:'Citruu C<br><span>&amp; Eggy Z</span>',
+      subtitle:'あやしい二つの小さな生き物のためのポケットサイト',
+      defaultZ:'<b>こんにちは、Eggy Z です.</b>',
+      defaultC:'<b>こんにちは、Citruu C です!</b>',
+      zHitZ:'<b>おい。</b><br>失礼だな。',
+      zHitC:'<b>はは。</b>',
+      cHitZ:'<b>...</b>',
+      cHitC:'<b>ふん！</b>',
+      zTripleZ:'<b>いいよ。</b><br>キス。',
+      zTripleC:'<b>www</b>',
+      cTripleZ:'<b>痛っ！</b><br>Citruu C!',
+      cTripleC:'<b>見てて！</b>',
+      statusDefault:'Eggy Z は平静を装っている。Citruu C は妙に自信満々でそばに浮いている。',
+      statusZHit:'Eggy Z はつつかれて少しむっとした。',
+      statusZTriple:'Eggy Z が Citruu C にキスした。Citruu C はかわいく照れている。',
+      statusCHit:'Citruu C はつつかれて、すぐに感情クレームを提出した。堂々と。',
+      statusCTriple:'Citruu C が Eggy Z に突っ込んだ。Eggy Z は転びかけた。',
+      navDiary:'Diary', navDiarySub:'小さな記録',
+      navMood:'Today’s Mood', navMoodSub:'ポケットの天気予報',
+      navAffection:'Affection', navAffectionSub:'不安定な測定値',
+      navGift:'Little Gift', navGiftSub:'得意げに開けないこと',
+      todayTitle:'状態監視中',
+      accessLocked:'ロック中', passwordPrompt:'この部屋を開くにはパスワードを入力して。', passwordPlaceholder:'パスワード',
+      unlockBtn:'解除', cancelBtn:'キャンセル', okBtn:'OK',
+      noAccess:'アクセス権限がありません。',
+      spamTitle:'本気？', spamText:'つまり、やることが全然ないってこと？', finalLockText:'もう離れるべきだよ。',
+      smartTitle:'メッセージ',
+      smartTryText:'小賢しいね？でもここはプライベートエリアだよ。☝️(^^)',
+      smartFinalText:'はあ……本当にしつこいね……', smartPeekBtn:'ちょっと見るだけだから！', smartRandomBtn:'実は適当に押しただけ', smartNoBye:'だめ！ばいばい！', smartRandomReply:'わかった。じゃあもう押し間違えないで。', heartLimitText:'もういい、もういいよ。気持ちはありがたいけど、本当に十分！', heartLimitOk:'OK', heartOrangeBye:'ねえ！もう十分だって言ったよ！<br>素敵な！一日を！過ごして！<br>ばいばい！',
+      finalHintStart:'パスワードは2桁の数字。',
+      finalHintOne:'今日が何の日か知らないの？',
+      finalHintTwo:'……最後のヒント。同じ数字が2つ。',
+      citruuExitTitle:'メッセージ',
+      citruuExitStart:'ここにどれくらいいるつもり？',
+      citruuStay:'もう少しだけいる？',
+      citruuLeave:'帰るね、ばいばい。',
+      citruuOk:'OK',
+      citruuExitSets:[
+        {q:'ここにどれくらいいるつもり？', stay:'もう少しだけいる？', leave:'帰るね、ばいばい。'},
+        {q:'まだあちこち押してるの？', stay:'あと1分だけかも。', leave:'そろそろ行く。'},
+        {q:'隅々まで確認してる？', stay:'もちろん。', leave:'いや、終わり。'},
+        {q:'小さなボタンに捕まった？', stay:'そうかも。', leave:'脱出した。'},
+        {q:'やけに本気で見てない？', stay:'研究中。', leave:'研究終了。'},
+        {q:'ここが新しい作業場？', stay:'気持ち的には。', leave:'絶対違う。'},
+        {q:'何か起こるのを待ってる？', stay:'かわいい何かを待ってるかも。', leave:'何も起きないね。ばいばい。'},
+        {q:'出口を忘れた？', stay:'うん。都合よく。', leave:'見つけた。'},
+        {q:'わざとまだいるの？', stay:'かなりわざと。', leave:'偶然いるだけ。'},
+        {q:'このページに住むつもり？', stay:'家賃が安いから。', leave:'引っ越す。'}
+      ],
+      citruuExitChain:[
+        {text:'わかった。ばいばい。', ok:true},
+        {text:'あれ、帰ったんじゃなかった？', stay:'冗談。もう少しいる。', leave:'本当に帰る。'},
+        {text:'まだいるの？怪しいね。', stay:'また気が変わった。', leave:'最後のさよなら。本当に。'},
+        {text:'その帰り方、あまり信じられない。', stay:'じゃあ、あと1分だけ。', leave:'ドア閉めておいて。'},
+        {text:'君の退場、分離不安のブラウザタブみたい。', stay:'残る。判断しないで。', leave:'今回は本気。'}
+      ],
+      settingsTitle:'システム設定', languageLabel:'言語', musicLabel:'ライトモード',
+      glowLabel:'発光レベル', floatLabel:'浮遊速度', particleLabel:'小さな星', guideLabel:'操作ガイド', guideBtn:'ガイドを開く', guideTitle:'操作メモ', guidePrev:'前へ', guideNext:'次へ', guideClose:'閉じる', guidePages:['キャラクターを1回タップしてみて。','同じキャラクターを3回タップしてみて。','右上のハートボタンをタップしてみて。','どこかにいくつかイースターエッグを隠したよ。'],
+      musicOn:'オン', musicOff:'オフ', starsOn:'オン', starsOff:'オフ',
+      modalTitles:{diary:'Diary', mood:'Today’s Mood', affection:'Affection', gift:'Little Gift', menu:'Secret Note', heart:'Bond Meter'},
+      answers:{
+        diary:["Diary Entry\n\n大きな部屋ではない。スマホの中の小さな紫の部屋で、頑固な卵と浮いている小さなオレンジが見守っている。","After the Fixes\n\n最初の形が十分ではなかったから、何度も直された。本当の贈り物は聞いて、直って、少しずつ具体的になるものだ。"],
+        mood:["Today’s Mood\n\nやわらかいけど弱くない。かわいいけど安っぽくない。遊び心があるけど、ちゃんと丁寧に作られている。","Mood Scan\n\n信号：頑固、やわらかい、少し甘やかされている。そして違和感にすぐ気づく。"],
+        affection:["Affection Meter\n\n数字が大事なのではない。大きさの差、浮いているオレンジ、音符、表情、文章の気配が見られていることが大事。","Affection Report\n\n高い。この小さな世界はあなたのために変わることができ、それでも自分らしさを失わない。"],
+        gift:["Little Gift\n\n小さな個人宇宙。中央の Eggy Z、そばに浮く Citruu C、背景の小さな光、あなたのための反応。","Little Gift\n\nここはまだ育てられる。もっと部屋を増やし、メモを増やし、儀式を増やし、妙でかわいい細部を増やせる。"],
+        menu:["Secret Note\n\nこのボタンは静かな部分を持っている。このサイトはただ作ったものではなく、小さな好みに合わせて形を整えたもの。","Secret Note\n\nすべての贈り物が大声である必要はない。スマホの中で帰りを待つだけでいいものもある。"],
+        heart:["Bond Meter\n\n安定している。完璧ではないけれど安定している。このページは触れられ、直され、文句を言われ、良くなれる。","Bond Meter\n\n夜に光る小さな画面のように暖かい。開けば、同じ二つの小さな生き物が待っている。"]
+      }
+    }
+  };
+
+  let currentLang = "en";
+
+  const pick = arr => arr[Math.floor(Math.random() * arr.length)];
+
+  function t(){
+    return translations[currentLang] || translations.en;
+  }
+
+  function setI18nText(){
+    const tr = t();
+    siteTitle.innerHTML = tr.title;
+    document.querySelectorAll("[data-i18n]").forEach(el => {
+      const key = el.dataset.i18n;
+      if(tr[key]) el.textContent = tr[key];
+    });
+    document.querySelectorAll("[data-placeholder-i18n]").forEach(el => {
+      const key = el.dataset.placeholderI18n;
+      if(tr[key]) el.placeholder = tr[key];
+    });
+    settingsTitle.textContent = tr.settingsTitle;
+    languageLabel.textContent = tr.languageLabel;
+    musicLabel.textContent = tr.musicLabel;
+    particleLabel.textContent = tr.particleLabel;
+    guideLabel.textContent = tr.guideLabel;
+    guideBtn.textContent = tr.guideBtn;
+    guideTitle.textContent = tr.guideTitle;
+    guidePrevBtn.textContent = tr.guidePrev;
+    guideNextBtn.textContent = tr.guideNext;
+    guideCloseBtn.textContent = tr.guideClose;
+    updateGuidePage();
+    if(finalAccessTitle) finalAccessTitle.textContent = tr.finalAccessTitle || "Access Check";
+    if(finalAccessPrompt && finalTriggered) finalAccessPrompt.textContent = tr.finalHintStart;
+    if(finalPasswordOkBtn) finalPasswordOkBtn.textContent = tr.finalUnlockBtn || tr.unlockBtn;
+    if(finalLockText) finalLockText.textContent = tr.finalLockText;
+    if(smartTitle) smartTitle.textContent = tr.smartTitle;
+    if(smartPeekBtn) smartPeekBtn.textContent = tr.smartPeekBtn;
+    if(smartRandomBtn) smartRandomBtn.textContent = tr.smartRandomBtn;
+    if(buttonFreezeText) buttonFreezeText.textContent = tr.smartFinalText;
+    if(orangeNoText) orangeNoText.textContent = tr.smartNoBye;
+    if(heartLimitTitle) heartLimitTitle.textContent = tr.smartTitle;
+    if(heartLimitText) heartLimitText.textContent = tr.heartLimitText;
+    if(heartLimitOkBtn) heartLimitOkBtn.textContent = tr.heartLimitOk;
+    if(citruuExitModal.classList.contains("show")){
+      if(citruuExitMode === "start") renderCitruuExitStart();
+      else if(citruuExitMode === "okbye") renderCitruuOkBye();
+      else rerenderCurrentCitruuSet();
+    }
+    musicToggle.textContent = musicToggle.classList.contains("active-toggle") ? tr.musicOn : tr.musicOff;
+    particleToggle.textContent = particleToggle.classList.contains("active-toggle") ? tr.starsOn : tr.starsOff;
+    if(accessMessage.textContent) accessMessage.textContent = tr.noAccess;
+    if(!busy){
+      speech.innerHTML = tr.defaultZ;
+      if(cBubble) cBubble.innerHTML = tr.defaultC;
+      statusText.textContent = tr.statusDefault;
+    }
+    document.querySelectorAll(".setting-pill").forEach(btn => {
+      btn.classList.toggle("active-lang", btn.dataset.lang === currentLang);
+    });
+  }
+
+  function setLanguage(lang){
+    currentLang = translations[lang] ? lang : "en";
+    setI18nText();
+  }
+
+
+
+
+  function showAttemptToast(message){
+    attemptToast.textContent = message;
+    attemptToast.classList.add("show");
+    setTimeout(() => attemptToast.classList.remove("show"), 1300);
+  }
+
+
+  function buildFinalEggyClone(){
+    finalZoomStage.innerHTML = "";
+    const clone = eggy.cloneNode(true);
+    clone.removeAttribute("id");
+    clone.classList.remove("jump","kiss","fall","final-prep","final-face","final-zoom","final-hidden");
+    clone.classList.add("show-face");
+    const cloneFace = clone.querySelector(".eggy-face");
+    if(cloneFace) cloneFace.textContent = "=_=";
+    finalZoomStage.appendChild(clone);
+  }
+
+  function startFinalZoomClone(){
+    buildFinalEggyClone();
+    eggy.classList.add("final-hidden");
+    finalZoomStage.classList.add("show");
+    finalZoomStage.classList.remove("zooming");
+    void finalZoomStage.offsetWidth;
+    finalZoomStage.classList.add("zooming");
+  }
+
+  function restoreFinalZoomClone(animateExit=false){
+    if(finalZoomStage){
+      if(animateExit && finalZoomStage.classList.contains("show")){
+        finalZoomStage.classList.remove("zooming");
+        finalZoomStage.classList.add("exit-right");
+        setTimeout(() => {
+          finalZoomStage.classList.remove("show","zooming","exit-right");
+          finalZoomStage.style.display = "none";
+          finalZoomStage.style.visibility = "hidden";
+          finalZoomStage.innerHTML = "";
+        }, 760);
+      } else {
+        finalZoomStage.classList.remove("show","zooming","exit-right");
+        finalZoomStage.style.display = "none";
+        finalZoomStage.style.visibility = "hidden";
+        finalZoomStage.innerHTML = "";
+      }
+    }
+    eggy.classList.remove("final-hidden","final-prep","final-face","final-zoom","show-face");
+    eggy.style.visibility = "";
+  }
+
+  function forceDarkForFinal(){
+    document.body.classList.remove("light-mode");
+    if(musicToggle) {
+      musicToggle.classList.remove("active-toggle");
+      musicToggle.textContent = t().musicOff;
+    }
+  }
+
+
+  function hardClearFinalEggy(){
+    document.querySelectorAll("#finalZoomStage, .final-zoom-stage").forEach(stage => {
+      stage.className = "final-zoom-stage";
+      stage.removeAttribute("style");
+      stage.innerHTML = "";
+      stage.style.cssText = "display:none !important; visibility:hidden !important; pointer-events:none !important; opacity:0 !important;";
+    });
+
+    document.querySelectorAll(".final-dim, #finalDim").forEach(layer => {
+      layer.classList.remove("show");
+      layer.setAttribute("aria-hidden","true");
+      layer.style.pointerEvents = "none";
+      layer.style.opacity = "0";
+    });
+
+    [finalPasswordModal, finalLockScreen].forEach(layer => {
+      if(layer){
+        layer.classList.remove("show");
+        layer.setAttribute("aria-hidden","true");
+        layer.style.pointerEvents = "none";
+      }
+    });
+
+    document.querySelectorAll(".final-hidden,.final-prep,.final-face,.final-zoom").forEach(el => {
+      el.classList.remove("final-hidden","final-prep","final-face","final-zoom");
+    });
+
+    eggy.classList.remove("final-hidden","final-prep","final-face","final-zoom","show-face","jump","kiss","fall");
+    eggy.style.visibility = "";
+    eggy.style.pointerEvents = "";
+    eggy.style.opacity = "";
+  }
+
+
+
+  function showFullScreenFireworks(){
+    const layer = document.createElement("div");
+    layer.className = "firework-layer";
+    document.body.appendChild(layer);
+
+    const centers = [
+      [22,28],[50,22],[76,30],[34,52],[66,55],[50,72]
+    ];
+    const classes = ["","star","cyan","soft"];
+    centers.forEach((center, burstIndex) => {
+      setTimeout(() => {
+        for(let i=0;i<18;i++){
+          const dot = document.createElement("div");
+          dot.className = "firework-dot " + classes[i % classes.length];
+          const angle = (Math.PI * 2 * i) / 18;
+          const distance = 44 + (i % 4) * 14;
+          dot.style.left = center[0] + "vw";
+          dot.style.top = center[1] + "vh";
+          dot.style.setProperty("--dx", Math.cos(angle) * distance + "px");
+          dot.style.setProperty("--dy", Math.sin(angle) * distance + "px");
+          layer.appendChild(dot);
+        }
+      }, burstIndex * 180);
+    });
+
+    setTimeout(() => layer.remove(), 2300);
+  }
+
+
+  function restoreAfterFinalUnlock(){
+    postFinalUnlocked = true;
+    finalTriggered = false;
+    finalLocked = false;
+    busy = true;
+    sessionClickCount = -999999;
+    citruuExitTriggered = true;
+    citruuPendingReopen = false;
+    finalAttemptsLeft = 3;
+    finalPasswordInput.value = "";
+
+    hardClearFinalEggy();
+
+    eFace.textContent = "^_^";
+    eggy.classList.add("show-face");
+    showFullScreenFireworks();
+
+    setTimeout(() => {
+      hardClearFinalEggy();
+      eggy.classList.remove("show-face");
+      busy = false;
+      showNormal();
+    }, 2400);
+  }
+
+  function triggerFinalSequence(){
+    if(finalTriggered) return;
+    finalTriggered = true;
+    busy = true;
+    finalAttemptsLeft = 3;
+
+    closeModal();
+    closePasswordModal();
+    closeSettings();
+    closeGuide();
+    closeCitruuExitDialog();
+    citruuPendingReopen = false;
+    citruuExitTriggered = true;
+    citruuQuestionOrder = [];
+    citruuQuestionCursor = 0;
+
+    finalDim.classList.add("show");
+    finalDim.setAttribute("aria-hidden","false");
+
+    eggy.classList.add("final-prep");
+    if(finalWarning) {
+      finalWarning.classList.remove("flash");
+      void finalWarning.offsetWidth;
+      finalWarning.classList.add("flash");
+    }
+
+    setTimeout(() => {
+      forceDarkForFinal();
+    }, 780);
+
+    setTimeout(() => {
+      eFace.textContent = "=_=";
+      eggy.classList.add("show-face","final-face");
+    }, 1200);
+
+    setTimeout(() => {
+      eggy.classList.remove("final-prep","final-face");
+      startFinalZoomClone();
+    }, 1780);
+
+    setTimeout(() => {
+      finalPasswordNote.textContent = (t().finalAttemptsLeft || "Attempts left") + ": 3";
+      if(finalAccessTitle) finalAccessTitle.textContent = t().finalAccessTitle || "Access Check";
+      if(finalAccessPrompt) finalAccessPrompt.textContent = t().finalHintStart;
+      if(finalPasswordOkBtn) finalPasswordOkBtn.textContent = t().finalUnlockBtn || t().unlockBtn;
+      finalPasswordInput.value = "";
+      finalPasswordModal.classList.add("show");
+      finalPasswordModal.setAttribute("aria-hidden","false");
+      setTimeout(() => finalPasswordInput.focus(), 40);
+    }, 4500);
+  }
+
+
+  function closeCitruuExitDialog(){
+    citruuExitModal.classList.remove("show");
+    citruuExitModal.setAttribute("aria-hidden","true");
+  }
+
+  function openCitruuExitDialog(){
+    citruuExitModal.classList.add("show");
+    citruuExitModal.setAttribute("aria-hidden","false");
+  }
+
+
+  function buildCitruuQuestionOrder(){
+    const tr = t();
+    const sets = tr.citruuExitSets || translations.en.citruuExitSets;
+    citruuQuestionOrder = [];
+    for(let i=0;i<sets.length;i++){
+      citruuQuestionOrder.push(i);
+    }
+    citruuQuestionCursor = 0;
+  }
+
+  function pickNextCitruuSet(){
+    const tr = t();
+    const sets = tr.citruuExitSets || translations.en.citruuExitSets;
+    if(!citruuQuestionOrder.length){
+      buildCitruuQuestionOrder();
+    }
+    if(citruuQuestionCursor >= citruuQuestionOrder.length){
+      citruuQuestionCursor = 0;
+    }
+    const idx = citruuQuestionOrder[citruuQuestionCursor];
+    citruuQuestionCursor += 1;
+    citruuActiveSetIndex = idx;
+    citruuActiveSet = sets[idx % sets.length];
+  }
+
+
+
+  function rerenderCurrentCitruuSet(){
+    const tr = t();
+    const sets = tr.citruuExitSets || translations.en.citruuExitSets;
+    if(citruuActiveSetIndex < 0) citruuActiveSetIndex = 0;
+    citruuActiveSet = sets[citruuActiveSetIndex % sets.length];
+    citruuExitTitle.textContent = tr.citruuExitTitle;
+    citruuExitText.textContent = citruuActiveSet.q;
+    citruuStayBtn.textContent = citruuActiveSet.stay;
+    citruuLeaveBtn.textContent = citruuActiveSet.leave;
+    citruuExitActions.style.display = "grid";
+    citruuOkBtn.style.display = "none";
+  }
+
+
+  function renderCitruuExitStart(){
+    const tr = t();
+    const sets = tr.citruuExitSets || translations.en.citruuExitSets;
+    if(citruuActiveSetIndex < 0 || !citruuActiveSet){
+      pickNextCitruuSet();
+    } else {
+      citruuActiveSet = sets[citruuActiveSetIndex % sets.length];
+    }
+    citruuExitMode = "start";
+    citruuExitTitle.textContent = tr.citruuExitTitle;
+    citruuExitText.textContent = citruuActiveSet.q;
+    citruuStayBtn.textContent = citruuActiveSet.stay;
+    citruuLeaveBtn.textContent = citruuActiveSet.leave;
+    citruuExitActions.style.display = "grid";
+    citruuOkBtn.style.display = "none";
+  }
+
+  function renderCitruuOkBye(){
+    const tr = t();
+    const chain = tr.citruuExitChain || translations.en.citruuExitChain;
+    const okBye = chain[0];
+    citruuExitMode = "okbye";
+    citruuExitTitle.textContent = tr.citruuExitTitle;
+    citruuExitText.textContent = okBye.text;
+    citruuOkBtn.textContent = tr.citruuOk;
+    citruuExitActions.style.display = "none";
+    citruuOkBtn.style.display = "block";
+  }
+
+  function renderCitruuExitChain(){
+    const tr = t();
+    pickNextCitruuSet();
+    citruuExitMode = "choice";
+    citruuExitTitle.textContent = tr.citruuExitTitle;
+    citruuExitText.textContent = citruuActiveSet.q;
+    citruuStayBtn.textContent = citruuActiveSet.stay;
+    citruuLeaveBtn.textContent = citruuActiveSet.leave;
+    citruuExitActions.style.display = "grid";
+    citruuOkBtn.style.display = "none";
+  }
+
+  function triggerCitruuExitDialog(){
+    if(finalTriggered || finalLocked || postFinalUnlocked) return;
+    citruuExitTriggered = true;
+    citruuExitStep = 0;
+    citruuActiveSet = null;
+    citruuActiveSetIndex = -1;
+    buildCitruuQuestionOrder();
+    citruuPendingReopen = false;
+    citruuOkByeSeen = false;
+    renderCitruuExitStart();
+    openCitruuExitDialog();
+  }
+
+  function maybeReopenCitruuExitDialog(){
+    if(finalTriggered || finalLocked || postFinalUnlocked || !citruuPendingReopen) return;
+    citruuPendingReopen = false;
+    if(!citruuOkByeSeen){
+      citruuOkByeSeen = true;
+      renderCitruuOkBye();
+    } else {
+      renderCitruuExitChain();
+    }
+    openCitruuExitDialog();
+  }
+
+  function citruuStayChoice(){
+    closeCitruuExitDialog();
+    citruuPendingReopen = false;
+  }
+
+  function citruuLeaveChoice(){
+    if(!citruuOkByeSeen){
+      citruuOkByeSeen = true;
+      citruuPendingReopen = false;
+      renderCitruuOkBye();
+      openCitruuExitDialog();
+      return;
+    }
+    closeCitruuExitDialog();
+    citruuPendingReopen = true;
+    citruuExitStep += 1;
+  }
+
+  function citruuOkChoice(){
+    closeCitruuExitDialog();
+    citruuPendingReopen = true;
+  }
+
+
+  function registerSessionClick(){
+    if(finalTriggered || finalLocked || postFinalUnlocked) return;
+    sessionClickCount += 1;
+    if(sessionClickCount >= 50){
+      triggerFinalSequence();
+    } else if(sessionClickCount >= 33 && !citruuExitTriggered){
+      triggerCitruuExitDialog();
+    }
+  }
+
+  function tryFinalPassword(){
+    if(finalLocked) return;
+    if(finalPasswordInput.value === finalPassword){
+      restoreAfterFinalUnlock();
+      return;
+    }
+
+    finalAttemptsLeft -= 1;
+    if(finalAttemptsLeft > 0){
+      const wrongCount = 3 - finalAttemptsLeft;
+      if(finalAccessPrompt){
+        finalAccessPrompt.textContent = wrongCount === 1 ? t().finalHintOne : t().finalHintTwo;
+      }
+      finalPasswordNote.textContent = (t().finalAttemptsLeft || "Attempts left") + ": " + finalAttemptsLeft;
+      showAttemptToast((t().finalWrongToast || "Attempts left") + ": " + finalAttemptsLeft);
+      finalPasswordInput.value = "";
+      finalPasswordInput.focus();
+    } else {
+      finalLocked = true;
+      finalPasswordModal.classList.remove("show");
+      finalPasswordModal.setAttribute("aria-hidden","true");
+      if(finalLockText) finalLockText.textContent = t().finalLockText;
+      finalZoomStage.classList.add("show","zooming");
+      eggy.classList.add("final-hidden");
+      finalLockScreen.classList.add("show");
+      finalLockScreen.setAttribute("aria-hidden","false");
+    }
+  }
+
+
+  function openModal(kind){
+    const tr = t();
+    modalTitle.textContent = (tr.modalTitles && tr.modalTitles[kind]) || "Eggy Z says";
+    modalText.textContent = pick((tr.answers && tr.answers[kind]) || ["Eggy Z has nothing to say. Rare."]);
+    modal.classList.add("show");
+    modal.setAttribute("aria-hidden","false");
+  }
+
+  function closeModal(){
+    modal.classList.remove("show");
+    modal.setAttribute("aria-hidden","true");
+  }
+
+  finalPasswordOkBtn.addEventListener("click", tryFinalPassword);
+  finalPasswordInput.addEventListener("keydown", e => {
+    if(e.key === "Enter") tryFinalPassword();
+  });
+
+  document.addEventListener("click", e => {
+    if(finalTriggered || finalLocked || buttonFreezeLocked) return;
+    if(e.target.closest("#finalPasswordModal") || e.target.closest("#finalLockScreen")) return;
+    registerSessionClick();
+
+    const clickedCitruuExit = e.target.closest("#citruuExitModal");
+    if(!clickedCitruuExit){
+      maybeReopenCitruuExitDialog();
+    }
+  }, true);
+
+
+  function createTouchEffects(x, y){
+    const symbols = ["✦","♥","✧"];
+    const offsets = [[-14,-8],[12,-10],[2,12]];
+    const ring = document.createElement("div");
+    ring.className = "touch-ring";
+    ring.style.left = x + "px";
+    ring.style.top = y + "px";
+    document.body.appendChild(ring);
+    setTimeout(() => ring.remove(), 820);
+
+    symbols.forEach((symbol, i) => {
+      const el = document.createElement("div");
+      el.className = "touch-fx" + (symbol === "♥" ? "" : " star-fx");
+      el.textContent = symbol;
+      el.style.left = (x + offsets[i][0]) + "px";
+      el.style.top = (y + offsets[i][1]) + "px";
+      el.style.animationDelay = (i * 55) + "ms";
+      document.body.appendChild(el);
+      setTimeout(() => el.remove(), 950);
+    });
+  }
+
+  document.addEventListener("click", e => {
+    if(finalTriggered || finalLocked || buttonFreezeLocked) return;
+    if(e.target.closest("button") || e.target.closest(".character") || e.target.closest(".modal") || e.target.closest(".settings-panel")) return;
+    createTouchEffects(e.clientX, e.clientY);
+  });
+
+  citruuStayBtn.addEventListener("click", citruuStayChoice);
+  citruuLeaveBtn.addEventListener("click", citruuLeaveChoice);
+  citruuOkBtn.addEventListener("click", citruuOkChoice);
+
+  okBtn.addEventListener("click", closeModal);
+  modal.addEventListener("click", e => { if(e.target === modal) closeModal(); });
+
+  function showSmartModal(finalFreeze=false){
+    const tr = t();
+    smartTitle.textContent = tr.smartTitle;
+    smartText.textContent = finalFreeze ? tr.smartFinalText : tr.smartTryText;
+    smartModal.classList.add("show");
+    smartModal.setAttribute("aria-hidden","false");
+
+    if(finalFreeze){
+      smartChoiceActions.style.display = "grid";
+      smartPeekBtn.textContent = tr.smartPeekBtn;
+      smartRandomBtn.textContent = tr.smartRandomBtn;
+      smartOkBtn.style.display = "none";
+    } else {
+      smartChoiceActions.style.display = "none";
+      smartOkBtn.style.display = "block";
+    }
+  }
+
+  function closeSmartModal(){
+    if(buttonFreezeLocked) return;
+    smartModal.classList.remove("show");
+    smartModal.setAttribute("aria-hidden","true");
+  }
+
+  function smartPeekChoice(){
+    const tr = t();
+    smartModal.classList.remove("show");
+    smartModal.setAttribute("aria-hidden","true");
+    buttonFreezeLocked = true;
+    if(orangeNoText) orangeNoText.textContent = tr.smartNoBye;
+    if(heartLimitTitle) heartLimitTitle.textContent = tr.smartTitle;
+    if(heartLimitText) heartLimitText.textContent = tr.heartLimitText;
+    if(heartLimitOkBtn) heartLimitOkBtn.textContent = tr.heartLimitOk;
+    orangeNoScreen.classList.add("show");
+    orangeNoScreen.setAttribute("aria-hidden","false");
+  }
+
+  function smartRandomChoice(){
+    const tr = t();
+    smartChoiceActions.style.display = "none";
+    smartOkBtn.style.display = "block";
+    smartText.textContent = tr.smartRandomReply;
+  }
+
+
+  function requestAccess(kind){
+    if(finalTriggered || finalLocked || buttonFreezeLocked) return;
+    pendingKind = kind;
+    passwordInput.value = "";
+    accessMessage.textContent = "";
+    passwordModal.classList.add("show");
+    passwordModal.setAttribute("aria-hidden","false");
+    setTimeout(() => passwordInput.focus(), 40);
+  }
+
+  function closePasswordModal(){
+    passwordModal.classList.remove("show");
+    passwordModal.setAttribute("aria-hidden","true");
+    pendingKind = null;
+    accessMessage.textContent = "";
+    passwordInput.value = "";
+  }
+
+  function tryPassword(){
+    const kind = pendingKind;
+
+    if(passwordInput.value === "99" && lockedButtonKinds.includes(kind)){
+      closePasswordModal();
+      smartTriedKinds.add(kind);
+      showSmartModal(smartTriedKinds.size >= lockedButtonKinds.length);
+      return;
+    }
+
+    if(passwordInput.value === sitePassword){
+      closePasswordModal();
+      if(kind) openModal(kind);
+    } else {
+      accessMessage.textContent = t().noAccess;
+      passwordInput.select();
+    }
+  }
+
+  document.querySelectorAll(".nav-card").forEach(btn => btn.addEventListener("click", () => requestAccess(btn.dataset.kind)));
+  function openSettings(){
+    if(finalTriggered || finalLocked || buttonFreezeLocked) return;
+    settingsPanel.classList.add("show");
+    settingsBackdrop.classList.add("show");
+    settingsPanel.setAttribute("aria-hidden","false");
+    settingsBackdrop.setAttribute("aria-hidden","false");
+  }
+
+  function closeSettings(){
+    settingsPanel.classList.remove("show");
+    settingsBackdrop.classList.remove("show");
+    settingsPanel.setAttribute("aria-hidden","true");
+    settingsBackdrop.setAttribute("aria-hidden","true");
+  }
+
+  menuBtn.addEventListener("click", openSettings);
+  settingsCloseBtn.addEventListener("click", closeSettings);
+  settingsBackdrop.addEventListener("click", closeSettings);
+  document.querySelectorAll(".setting-pill").forEach(btn => btn.addEventListener("click", () => {
+    setLanguage(btn.dataset.lang);
+    closeSettingsSoon();
+  }));
+  musicToggle.addEventListener("click", () => {
+    musicToggle.classList.toggle("active-toggle");
+    document.body.classList.toggle("light-mode", musicToggle.classList.contains("active-toggle"));
+    musicToggle.textContent = musicToggle.classList.contains("active-toggle") ? t().musicOn : t().musicOff;
+    closeSettingsSoon();
+  });
+  
+  let guidePage = 0;
+
+  function updateGuidePage(){
+    const tr = t();
+    const pages = tr.guidePages || translations.en.guidePages;
+    guidePage = Math.max(0, Math.min(guidePage, pages.length - 1));
+    guideText.textContent = pages[guidePage];
+    [...guideDots.children].forEach((dot, i) => dot.classList.toggle("active-dot", i === guidePage));
+    guidePrevBtn.disabled = guidePage === 0;
+    guideNextBtn.disabled = guidePage === pages.length - 1;
+  }
+
+
+  function closeSettingsSoon(){
+    setTimeout(closeSettings, 120);
+  }
+
+
+  function openGuide(){
+    if(finalTriggered || finalLocked || buttonFreezeLocked) return;
+    guidePage = 0;
+    updateGuidePage();
+    guideModal.classList.add("show");
+    guideModal.setAttribute("aria-hidden","false");
+  }
+
+  function closeGuide(){
+    guideModal.classList.remove("show");
+    guideModal.setAttribute("aria-hidden","true");
+  }
+
+  guideBtn.addEventListener("click", () => {
+    openGuide();
+    closeSettingsSoon();
+  });
+  guideCloseBtn.addEventListener("click", closeGuide);
+  guidePrevBtn.addEventListener("click", () => {
+    guidePage -= 1;
+    updateGuidePage();
+  });
+  guideNextBtn.addEventListener("click", () => {
+    guidePage += 1;
+    updateGuidePage();
+  });
+  guideModal.addEventListener("click", e => {
+    if(e.target === guideModal) closeGuide();
+  });
+
+  particleToggle.classList.add("active-toggle");
+  particleToggle.addEventListener("click", () => {
+    particleToggle.classList.toggle("active-toggle");
+    document.body.classList.toggle("no-stars", !particleToggle.classList.contains("active-toggle"));
+    particleToggle.textContent = particleToggle.classList.contains("active-toggle") ? t().starsOn : t().starsOff;
+    closeSettingsSoon();
+  });
+  
+  let heartClickCount = 0;
+  let heartLockedAtLimit = false;
+  let heartExtraPresses = 0;
+  function heartBurst(){
+    if(finalTriggered || finalLocked || buttonFreezeLocked) return;
+
+    if(heartLockedAtLimit){
+      heartExtraPresses += 1;
+      if(heartExtraPresses >= 5){
+        if(orangeNoText) orangeNoText.innerHTML = t().heartOrangeBye;
+        orangeNoScreen.classList.add("show");
+        orangeNoScreen.setAttribute("aria-hidden","false");
+        buttonFreezeLocked = true;
+      }
+      return;
+    }
+
+    heartClickCount += 1;
+
+    if(heartClickCount >= 33){
+      heartLockedAtLimit = true;
+      heartExtraPresses = 0;
+      heartBtn.classList.add("heart-locked");
+      if(heartLimitTitle) heartLimitTitle.textContent = t().smartTitle;
+      if(heartLimitText) heartLimitText.textContent = t().heartLimitText;
+      if(heartLimitOkBtn) heartLimitOkBtn.textContent = t().heartLimitOk;
+      heartLimitModal.classList.add("show");
+      heartLimitModal.setAttribute("aria-hidden","false");
+      return;
+    }
+
+    heartBtn.classList.remove("heart-pop");
+    void heartBtn.offsetWidth;
+    heartBtn.classList.add("heart-pop");
+    setTimeout(() => heartBtn.classList.remove("heart-pop"), 620);
+
+    const particles = [
+      {text:"♥", left:"48%", top:"40%", delay:"0ms"},
+      {text:"♥", left:"58%", top:"38%", delay:"140ms"},
+      {text:"♥", left:"66%", top:"41%", delay:"280ms"},
+      {text:"+1", left:"58%", top:"50%", delay:"120ms"}
+    ];
+    particles.forEach(p => {
+      const el = document.createElement("div");
+      el.className = "heart float-to-top";
+      el.textContent = p.text;
+      el.style.left = p.left;
+      el.style.top = p.top;
+      el.style.animationDelay = p.delay;
+      document.body.appendChild(el);
+      setTimeout(()=>el.remove(), 2700);
+    });
+
+    statusText.textContent = "Intimacy +1";
+    if(heartClickCount % 10 === 0){
+      modalTitle.textContent = t().spamTitle;
+      modalText.textContent = t().spamText;
+      modal.classList.add("show");
+      modal.setAttribute("aria-hidden","false");
+    }
+  }
+  heartLimitOkBtn.addEventListener("click", () => {
+    heartLimitModal.classList.remove("show");
+    heartLimitModal.setAttribute("aria-hidden","true");
+  });
+  heartBtn.addEventListener("click", heartBurst);
+  smartPeekBtn.addEventListener("click", smartPeekChoice);
+  smartRandomBtn.addEventListener("click", smartRandomChoice);
+  smartOkBtn.addEventListener("click", closeSmartModal);
+  smartModal.addEventListener("click", e => {
+    if(e.target === smartModal) closeSmartModal();
+  });
+  passwordOkBtn.addEventListener("click", tryPassword);
+  passwordCancelBtn.addEventListener("click", closePasswordModal);
+  passwordInput.addEventListener("keydown", e => {
+    if(e.key === "Enter") tryPassword();
+    if(e.key === "Escape") closePasswordModal();
+  });
+  passwordModal.addEventListener("click", e => {
+    if(e.target === passwordModal) closePasswordModal();
+  });
+
+  function addBang(x, y){
+    const b = document.createElement("div");
+    b.className = "bang";
+    b.textContent = "!";
+    b.style.left = x + "px";
+    b.style.top = y + "px";
+    fx.appendChild(b);
+    setTimeout(()=>b.remove(), 760);
+  }
+
+  function addHeart(x, y, delay=0){
+    const h = document.createElement("div");
+    h.className = "heart";
+    h.textContent = "♥";
+    h.style.left = x + "px";
+    h.style.top = y + "px";
+    h.style.animationDelay = delay + "ms";
+    fx.appendChild(h);
+    setTimeout(()=>h.remove(), 1300 + delay);
+  }
+
+  function addImpact(x, y){
+    const c = document.createElement("div");
+    c.className = "impact";
+    c.textContent = "💥";
+    c.style.left = x + "px";
+    c.style.top = y + "px";
+    fx.appendChild(c);
+    setTimeout(()=>c.remove(), 900);
+  }
+
+  function resetClasses(){
+    eggy.classList.remove("show-face","jump","kiss","fall");
+    citruu.classList.remove("show-face","blushy","jump","crash");
+    eFace.textContent = "−_−";
+    cFace.textContent = " ̀⌄ ́";
+    if(cBubble) cBubble.innerHTML = t().defaultC;
+    speech.innerHTML = t().defaultZ;
+  }
+
+  function showNormal(){
+    resetClasses();
+  }
+
+  function eggySingle(){
+    if(busy || finalTriggered || finalLocked) return;
+    resetClasses();
+    eFace.textContent = "#−_−";
+    eggy.classList.add("show-face","jump");
+    addBang(188, 112);
+    speech.innerHTML = t().zHitZ;
+    if(cBubble) cBubble.innerHTML = t().zHitC;
+    statusText.textContent = t().statusZHit;
+    setTimeout(showNormal, 820);
+  }
+
+  function eggyTriple(){
+    if(busy || finalTriggered || finalLocked) return;
+    busy = true;
+    resetClasses();
+    eFace.textContent = "− 3−";
+    cFace.textContent = "⁄ ⁄ ⁄ω⁄ ⁄ ⁄";
+    if(cBubble) cBubble.innerHTML = t().zTripleC;
+    eggy.classList.add("show-face","kiss");
+    citruu.classList.add("show-face","blushy");
+    addHeart(242, 112, 0);
+    addHeart(278, 88, 120);
+    addHeart(304, 126, 240);
+    speech.innerHTML = t().zTripleZ;
+    statusText.textContent = t().statusZTriple;
+    setTimeout(()=>{ busy=false; showNormal(); }, 1180);
+  }
+
+  function citruuSingle(){
+    if(busy || finalTriggered || finalLocked) return;
+    resetClasses();
+    cFace.textContent = "｡ ˇ‸ˇ ｡";
+    if(cBubble) cBubble.innerHTML = t().cHitC;
+    citruu.classList.add("show-face","jump");
+    addBang(310, 88);
+    speech.innerHTML = t().cHitZ;
+    statusText.textContent = t().statusCHit;
+    setTimeout(showNormal, 880);
+  }
+
+  function citruuTriple(){
+    if(busy || finalTriggered || finalLocked) return;
+    busy = true;
+    resetClasses();
+    eFace.textContent = ">_<";
+    cFace.textContent = "≧∇≦";
+    if(cBubble) cBubble.innerHTML = t().cTripleC;
+    eggy.classList.add("show-face","fall");
+    citruu.classList.add("show-face","crash");
+    addImpact(218, 142);
+    addImpact(245, 164);
+    speech.innerHTML = t().cTripleZ;
+    statusText.textContent = t().statusCTriple;
+    setTimeout(()=>{ busy=false; showNormal(); }, 1120);
+  }
+
+  function handleEggy(){
+    if(busy) return;
+    eggyTapCount++;
+    clearTimeout(eggyTimer);
+    if(eggyTapCount >= 3){
+      eggyTapCount = 0;
+      eggyTriple();
+      return;
+    }
+    eggyTimer = setTimeout(() => {
+      if(eggyTapCount > 0) eggySingle();
+      eggyTapCount = 0;
+    }, 500);
+  }
+
+  function handleCitruu(){
+    if(busy) return;
+    citruuTapCount++;
+    clearTimeout(citruuTimer);
+    if(citruuTapCount >= 3){
+      citruuTapCount = 0;
+      citruuTriple();
+      return;
+    }
+    citruuTimer = setTimeout(() => {
+      if(citruuTapCount > 0) citruuSingle();
+      citruuTapCount = 0;
+    }, 540);
+  }
+
+  eggy.addEventListener("click", e => { e.preventDefault(); handleEggy(); });
+  citruu.addEventListener("click", e => { e.preventDefault(); handleCitruu(); });
+  eggy.addEventListener("keydown", e => { if(e.key === "Enter" || e.key === " ") { e.preventDefault(); handleEggy(); } });
+  citruu.addEventListener("keydown", e => { if(e.key === "Enter" || e.key === " ") { e.preventDefault(); handleCitruu(); } });
+
+  setLanguage("en");
+  showNormal();
+});
+</script>
+</body>
+</html>
